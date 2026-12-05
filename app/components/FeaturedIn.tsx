@@ -81,7 +81,7 @@ export function FeaturedIn({
                     </div>
                   )}
                   <div className="flex flex-1 flex-col gap-2 p-5">
-                    <p className="flex items-center gap-2 text-xs text-neutral-500">
+                    <p className="flex items-center gap-2 text-xs text-neutral-600">
                       <span className="font-medium text-neutral-800">
                         {item.outlet}
                       </span>

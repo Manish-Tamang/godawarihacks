@@ -1,8 +1,7 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import { urlFor } from "@/sanity/lib/image";
 import { GridSection } from "./ui/grid-section";
-import { SectionHeading } from "./ui/section-heading";
-import { FeatureGrid, FeatureItem } from "./ui/feature-grid";
 import {
   BuildingIcon,
   CalendarIcon,
@@ -30,58 +29,76 @@ export function Venue({ venue }: { venue?: VenueData | null }) {
     : "/hall.jpg";
 
   return (
-    <GridSection id="venue" innerClassName="pt-10 sm:pt-20">
-      <SectionHeading
-        className="px-4 sm:px-10"
-        title="Hackathon Venue"
-        description={
-          <p>Everything you need to know to make it to the Hackathon.</p>
-        }
-      />
+    <GridSection id="venue" innerClassName="p-2 sm:p-3">
+      <div className="relative isolate flex min-h-[600px] flex-col justify-end overflow-hidden rounded-2xl md:min-h-[680px]">
+        <Image
+          src={imageSrc}
+          alt={venue?.image?.alt || "Conference Venue"}
+          fill
+          className="-z-10 object-cover"
+          sizes="(max-width: 1080px) 100vw, 1080px"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-gradient-to-t from-neutral-950 via-neutral-900/75 via-45% to-transparent"
+        />
 
-      <div className="mt-10 border-t border-grid-border bg-neutral-50 px-4 sm:mt-20 sm:px-8">
-        <div className="mx-auto max-w-[940px] pt-8 sm:pt-12">
-          <div className="rounded-2xl border border-neutral-200 bg-white/50 p-2 shadow-sm">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-neutral-200 sm:aspect-[16/8]">
-              <Image
-                src={imageSrc}
-                alt={venue?.image?.alt || "Conference Venue"}
-                fill
-                className="object-cover"
-                sizes="(max-width: 940px) 100vw, 940px"
-              />
-            </div>
-          </div>
+        <div className="p-6 sm:p-10 md:p-12">
+          <h2 className="text-pretty font-display text-3xl font-medium text-white sm:text-4xl md:text-5xl">
+            Hackathon Venue
+          </h2>
+          <p className="mt-3 max-w-xl text-pretty text-base text-neutral-300 sm:text-lg">
+            Everything you need to know to make it to the Hackathon.
+          </p>
+
+          <dl className="mt-10 grid grid-cols-1 gap-8 border-t border-white/15 pt-8 md:grid-cols-3 md:gap-12">
+            <VenueDetail icon={<BuildingIcon className="size-4" />} label="Venue">
+              <p>{venue?.name || "Sushma Godawari College, Hall"}</p>
+              <p>{venue?.address || "Itahari-6, Sunsari"}</p>
+            </VenueDetail>
+            <VenueDetail icon={<CalendarIcon className="size-4" />} label="Dates">
+              <p>{venue?.dates || "To be announced"}</p>
+            </VenueDetail>
+            <VenueDetail icon={<MapPinIcon className="size-4" />} label="Location">
+              <p>{venue?.plusCode || "M73G+JXP, Mahendra Hwy, Itahari 56705"}</p>
+              <p>{venue?.landmark || "Near Itahari Stadium"}</p>
+              {venue?.mapUrl && (
+                <a
+                  href={venue.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group mt-3 inline-flex items-center text-sm font-medium text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white"
+                >
+                  Open in Google Maps
+                  <ChevronRightIcon className="ml-0.5 size-4 transition-transform group-hover:translate-x-0.5" />
+                </a>
+              )}
+            </VenueDetail>
+          </dl>
         </div>
-
-        <FeatureGrid className="mx-auto max-w-[800px] py-10">
-          <FeatureItem icon={<BuildingIcon className="size-4" />} title="Venue">
-            <p>{venue?.name || "Sushma Godawari College, Hall"}</p>
-            <p>{venue?.address || "Itahari-6, Sunsari"}</p>
-          </FeatureItem>
-          <FeatureItem icon={<CalendarIcon className="size-4" />} title="Dates">
-            <p>{venue?.dates || "18th - 19th January 2026"}</p>
-          </FeatureItem>
-          <FeatureItem
-            icon={<MapPinIcon className="size-4" />}
-            title="Location"
-          >
-            <p>{venue?.plusCode || "M73G+JXP, Mahendra Hwy, Itahari 56705"}</p>
-            <p>{venue?.landmark || "Near Itahari Stadium"}</p>
-            {venue?.mapUrl && (
-              <a
-                href={venue.mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group !mt-3.5 block text-sm font-medium text-brand"
-              >
-                Click here to open in Google Maps
-                <ChevronRightIcon className="ml-0.5 inline size-4 align-[-3px] transition-transform group-hover:translate-x-1" />
-              </a>
-            )}
-          </FeatureItem>
-        </FeatureGrid>
       </div>
     </GridSection>
+  );
+}
+
+function VenueDetail({
+  icon,
+  label,
+  children,
+}: {
+  icon: ReactNode;
+  label: string;
+  children: ReactNode;
+}) {
+  return (
+    <div>
+      <dt className="flex items-center gap-2 text-sm font-medium text-neutral-400">
+        {icon}
+        {label}
+      </dt>
+      <dd className="mt-2 space-y-0.5 text-base text-neutral-100 sm:text-lg">
+        {children}
+      </dd>
+    </div>
   );
 }

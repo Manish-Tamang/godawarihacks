@@ -61,7 +61,7 @@ export function About({
           <h3 className="text-lg font-medium text-neutral-900">
             {aboutValues[0]?.title || "Our Commitment"}
           </h3>
-          <div className="mt-3 leading-relaxed text-neutral-500">
+          <div className="mt-3 text-neutral-600">
             {aboutValues[0]?.description ? (
               <PortableTextContent value={aboutValues[0].description} />
             ) : (

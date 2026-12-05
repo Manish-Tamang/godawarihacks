@@ -112,7 +112,7 @@ function MemberCard({ member }: { member: TeamMemberData }) {
           {member.name}
         </h3>
         {(member.role || member.faculty) && (
-          <p className="text-xs leading-normal text-neutral-500">
+          <p className="text-xs leading-normal text-neutral-600">
             {[member.role, member.faculty].filter(Boolean).join(", ")}
           </p>
         )}

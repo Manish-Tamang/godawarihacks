@@ -37,6 +37,8 @@ const LINK_COLUMNS: { heading: string; links: readonly FooterLink[] }[] = [
         href: "https://web.archive.org/web/20260309055556/https://hack.godawari.edu.np/#team",
         external: true,
       },
+      { name: "Sitemap", href: "/sitemap.xml", external: true },
+      { name: "llms.txt", href: "/llms.txt", external: true },
     ],
   },
 ];
@@ -82,7 +84,7 @@ export default function Footer() {
               />
               Godawari Hacks
             </Link>
-            <p className="max-w-xs text-sm leading-relaxed text-neutral-500">
+            <p className="max-w-xs text-sm text-neutral-600">
               A student-run hackathon at Godawari College — build, ship and
               learn alongside Nepal&apos;s next generation of makers.
             </p>
@@ -126,7 +128,7 @@ export default function Footer() {
                           href={href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group flex items-center gap-1 text-sm text-neutral-500 transition-colors duration-75 hover:text-neutral-700"
+                          className="group flex items-center gap-1 text-sm text-neutral-600 transition-colors duration-75 hover:text-neutral-700"
                         >
                           {name}
                           <ArrowUpRightIcon className="size-3 shrink-0 transition-transform group-hover:-translate-y-px group-hover:translate-x-px" />
@@ -134,7 +136,7 @@ export default function Footer() {
                       ) : (
                         <Link
                           href={href}
-                          className="text-sm text-neutral-500 transition-colors duration-75 hover:text-neutral-700"
+                          className="text-sm text-neutral-600 transition-colors duration-75 hover:text-neutral-700"
                         >
                           {name}
                         </Link>
@@ -152,10 +154,10 @@ export default function Footer() {
             href={`mailto:${CONTACT_EMAIL}`}
             className="flex w-fit items-center gap-2 rounded-lg border border-neutral-200 bg-white py-2 pl-2 pr-2.5 text-xs font-medium leading-none text-neutral-600 transition-colors hover:bg-neutral-50 active:bg-neutral-100"
           >
-            <MailIcon className="size-3.5 text-neutral-500" />
+            <MailIcon className="size-3.5 text-neutral-600" />
             {CONTACT_EMAIL}
           </a>
-          <p className="text-xs text-neutral-500 sm:text-right">
+          <p className="text-xs text-neutral-600 sm:text-right">
             © {new Date().getFullYear()} Godawari Hacks
           </p>
         </div>

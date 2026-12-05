@@ -59,7 +59,7 @@ export default async function ArchivePage() {
         }
       >
         {photos.length > 0 && (
-          <p className="mt-4 font-mono text-xs tabular-nums text-neutral-500">
+          <p className="mt-4 font-mono text-xs tabular-nums text-neutral-600">
             {photos.length} photos · {SEASON}
           </p>
         )}
@@ -67,7 +67,7 @@ export default async function ArchivePage() {
 
       <GridSection innerClassName="bg-neutral-50">
         {photos.length === 0 ? (
-          <p className="px-5 py-24 text-center text-lg text-neutral-500">
+          <p className="px-5 py-24 text-center text-lg text-neutral-600">
             No photos yet. Check back soon!
           </p>
         ) : (

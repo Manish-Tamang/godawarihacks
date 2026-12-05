@@ -124,7 +124,7 @@ function SponsorCell({
     >
       {logo}
       {/* Reveal-on-hover link chip, as on dub's customer grid. */}
-      <span className="absolute right-4 top-4 flex translate-y-1 items-center rounded-full border border-neutral-300 bg-white p-1.5 text-neutral-500 opacity-0 ring ring-black/5 transition-[opacity,transform] group-hover:translate-y-0 group-hover:opacity-100">
+      <span className="absolute right-4 top-4 flex translate-y-1 items-center rounded-full border border-neutral-300 bg-white p-1.5 text-neutral-600 opacity-0 ring ring-black/5 transition-[opacity,transform] group-hover:translate-y-0 group-hover:opacity-100">
         <ArrowUpRightIcon className="size-3" strokeWidth={2.5} />
       </span>
     </a>
@@ -166,7 +166,7 @@ export function Sponsors({ sponsors }: { sponsors?: SponsorData[] }) {
         ))}
       </div>
       <div className="flex flex-col items-center gap-4 px-4 py-12 text-center">
-        <p className="text-neutral-500">
+        <p className="text-neutral-600">
           Interested in sponsoring? We&apos;d love to hear from you!
         </p>
         <Button href="/contact" variant="secondary">

@@ -46,7 +46,7 @@ export function PageHero({
           {icon && <div className={cn("text-neutral-900", REVEAL)}>{icon}</div>}
           <h1
             className={cn(
-              "text-pretty font-display text-4xl font-medium leading-[1.15] tracking-[-0.02em] text-neutral-900 sm:text-[2.5rem]",
+              "text-pretty font-display text-4xl font-medium leading-[1.15] text-neutral-900 sm:text-[2.5rem]",
               REVEAL,
             )}
           >

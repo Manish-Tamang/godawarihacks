@@ -70,7 +70,7 @@ export default async function BlogPage() {
 
       <GridSection className="bg-neutral-50" innerClassName="bg-white">
         {posts.length === 0 ? (
-          <p className="px-5 py-24 text-center text-lg text-neutral-500">
+          <p className="px-5 py-24 text-center text-lg text-neutral-600">
             No blog posts yet. Check back soon!
           </p>
         ) : (
@@ -99,7 +99,7 @@ export default async function BlogPage() {
                   </div>
                 )}
                 <div className="flex flex-1 flex-col gap-2 p-5">
-                  <div className="flex items-center gap-2 text-xs text-neutral-500">
+                  <div className="flex items-center gap-2 text-xs text-neutral-600">
                     {post.author?.name && <span>{post.author.name}</span>}
                     {post.publishedAt && (
                       <>
@@ -121,7 +121,7 @@ export default async function BlogPage() {
                     {post.title}
                   </h2>
                   {post.excerpt && (
-                    <p className="line-clamp-2 text-sm text-neutral-500">
+                    <p className="line-clamp-2 text-sm text-neutral-600">
                       {post.excerpt}
                     </p>
                   )}

@@ -84,7 +84,7 @@ function toEmbedUrl(raw: string): string | null {
 const components: PortableTextComponents = {
   block: {
     normal: ({ children }) => (
-      <p className="mb-4 leading-relaxed last:mb-0">{children}</p>
+      <p className="mb-4 last:mb-0">{children}</p>
     ),
     blockquote: ({ children }) => (
       <blockquote className="my-4 border-l-2 border-neutral-300 pl-4 italic text-neutral-600">
@@ -109,15 +109,15 @@ const components: PortableTextComponents = {
   },
   list: {
     bullet: ({ children }) => (
-      <ul className="my-4 list-disc space-y-1 pl-6">{children}</ul>
+      <ul className="my-4 list-disc space-y-1 pl-6 marker:text-neutral-400">{children}</ul>
     ),
     number: ({ children }) => (
       <ol className="my-4 list-decimal space-y-1 pl-6">{children}</ol>
     ),
   },
   listItem: {
-    bullet: ({ children }) => <li className="leading-relaxed">{children}</li>,
-    number: ({ children }) => <li className="leading-relaxed">{children}</li>,
+    bullet: ({ children }) => <li>{children}</li>,
+    number: ({ children }) => <li>{children}</li>,
   },
   marks: {
     strong: ({ children }) => (
@@ -171,7 +171,7 @@ const components: PortableTextComponents = {
             sizes="(max-width: 768px) 100vw, 768px"
           />
           {typeof value.caption === "string" && value.caption ? (
-            <figcaption className="mt-2 text-center text-sm text-neutral-500">
+            <figcaption className="mt-2 text-center text-sm text-neutral-600">
               {value.caption}
             </figcaption>
           ) : null}
@@ -249,7 +249,7 @@ const components: PortableTextComponents = {
               {value.title}
             </p>
           ) : null}
-          <div className="text-sm leading-relaxed text-neutral-700 md:text-base">
+          <div className="text-sm text-neutral-700 md:text-base">
             <PortableTextContent
               value={value?.body as RichTextValue | undefined}
             />
@@ -304,7 +304,7 @@ const components: PortableTextComponents = {
             </tbody>
           </table>
           {typeof value?.caption === "string" && value.caption ? (
-            <figcaption className="mt-2 text-sm text-neutral-500">
+            <figcaption className="mt-2 text-sm text-neutral-600">
               {value.caption}
             </figcaption>
           ) : null}
@@ -323,12 +323,12 @@ const components: PortableTextComponents = {
       return (
         <figure className="my-6 overflow-hidden rounded-xl border border-neutral-200">
           {label && (
-            <figcaption className="border-b border-neutral-200 bg-neutral-50 px-3 py-1.5 font-mono text-xs text-neutral-500">
+            <figcaption className="border-b border-neutral-200 bg-neutral-50 px-3 py-1.5 font-mono text-xs text-neutral-600">
               {label}
             </figcaption>
           )}
           <pre className="overflow-x-auto bg-white p-4">
-            <code className="font-mono text-[0.85em] leading-relaxed text-neutral-900">
+            <code className="font-mono text-[0.85em] text-neutral-900">
               {value.code}
             </code>
           </pre>
@@ -353,7 +353,7 @@ const components: PortableTextComponents = {
             />
           </div>
           {typeof value.caption === "string" && value.caption ? (
-            <figcaption className="mt-2 text-center text-sm text-neutral-500">
+            <figcaption className="mt-2 text-center text-sm text-neutral-600">
               {value.caption}
             </figcaption>
           ) : null}
@@ -373,7 +373,7 @@ const components: PortableTextComponents = {
             &ldquo;{value.quote}&rdquo;
           </blockquote>
           {attribution && (
-            <figcaption className="mt-3 text-sm text-neutral-500">
+            <figcaption className="mt-3 text-sm text-neutral-600">
               — {attribution}
             </figcaption>
           )}

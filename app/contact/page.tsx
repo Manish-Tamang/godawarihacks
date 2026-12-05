@@ -14,6 +14,7 @@ import {
   ChevronRightIcon,
   MailIcon,
   MapPinIcon,
+  PhoneIcon,
 } from "../components/icons/ui-icons";
 import { FacebookIcon } from "../components/icons/social-icons";
 import { useTurnstile } from "../lib/use-turnstile";
@@ -21,6 +22,12 @@ import { useTurnstile } from "../lib/use-turnstile";
 const CONTACT_EMAIL = "hack@godawari.edu.np";
 
 const EMPTY_FORM = { name: "", email: "", subject: "", message: "" };
+
+const PHONE_CONTACTS = [
+  { name: "Grish Dahal", phone: "9807040261" },
+  { name: "Nawal Khanal", phone: "9824362029" },
+  { name: "Peshal Dhungana", phone: "9819060986" },
+];
 
 const FAQS = [
   {
@@ -268,6 +275,22 @@ export default function ContactPage() {
             <p>Follow for updates</p>
           </FeatureItem>
         </FeatureGrid>
+
+        <FeatureGrid className="mx-auto mt-12 max-w-[800px] border-t border-grid-border pt-12">
+          {PHONE_CONTACTS.map(({ name, phone }) => (
+            <FeatureItem
+              key={phone}
+              icon={<PhoneIcon className="size-4" />}
+              title={name}
+            >
+              <p>
+                <a href={`tel:+977${phone}`} className={LINK}>
+                  {phone}
+                </a>
+              </p>
+            </FeatureItem>
+          ))}
+        </FeatureGrid>
       </GridSection>
 
       <GridSection innerClassName="pt-10 sm:pt-16">
@@ -306,7 +329,7 @@ export default function ContactPage() {
             {FAQS.map(({ question, answer }) => (
               <div key={question} className="py-5">
                 <dt className="font-medium text-neutral-900">{question}</dt>
-                <dd className="mt-2 leading-relaxed text-neutral-500">
+                <dd className="mt-2 text-neutral-600">
                   {answer}
                 </dd>
               </div>

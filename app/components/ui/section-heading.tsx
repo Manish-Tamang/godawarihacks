@@ -31,7 +31,7 @@ export function SectionHeading({
         {title}
       </h2>
       {description && (
-        <div className="mt-3 max-w-xl text-pretty text-base text-neutral-500 sm:text-lg">
+        <div className="mt-3 max-w-xl text-pretty text-base text-neutral-600 sm:text-lg">
           {description}
         </div>
       )}

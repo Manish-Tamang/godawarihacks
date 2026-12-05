@@ -134,12 +134,12 @@ export default async function AboutPage() {
           <div className="pointer-events-none absolute inset-0 border-x border-grid-border [mask-image:linear-gradient(transparent,black)]" />
           <div className="flex max-w-[700px] flex-col gap-2">
             <h1
-              className={`max-w-[660px] text-balance text-[32px] font-medium leading-[1.2] tracking-[-0.03em] text-neutral-900 sm:text-[40px] ${REVEAL}`}
+              className={`max-w-[660px] text-balance font-display text-4xl font-medium leading-[1.15] text-neutral-900 sm:text-[2.5rem] ${REVEAL}`}
             >
               {about?.title || "About Godawari Hacks"}
             </h1>
             <p
-              className={`max-w-[420px] text-pretty text-base tracking-[-0.02em] text-neutral-600 [animation-delay:100ms] ${REVEAL}`}
+              className={`max-w-[480px] text-pretty text-lg text-neutral-600 [animation-delay:100ms] ${REVEAL}`}
             >
               {about?.subtitle ||
                 "A student organized hackathon that brings together passionate students to build, learn, and innovate together."}
@@ -181,7 +181,7 @@ export default async function AboutPage() {
               className="pointer-events-none absolute left-1/2 top-[113px] h-[312px] w-[564px] max-w-full -translate-x-1/2 bg-[radial-gradient(closest-side,theme(colors.sky.200),theme(colors.sky.100)_45%,transparent)] opacity-70"
             />
             <FlagIcon className="relative size-6 text-neutral-200" />
-            <h2 className="relative text-3xl font-medium tracking-[-0.02em] text-neutral-900">
+            <h2 className="relative font-display text-3xl font-medium text-neutral-900 sm:text-4xl">
               {about?.valuesTitle || "What We Stand For"}
             </h2>
           </div>
@@ -204,14 +204,14 @@ export default async function AboutPage() {
                     className={REVEAL}
                     style={{ animationDelay: `${index * 100}ms` }}
                   >
-                    <span className="block py-[7px] text-base font-medium leading-6 tracking-[-0.02em] text-neutral-400">
+                    <span className="block font-mono text-sm text-neutral-500">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <h3 className="mt-8 text-2xl font-medium leading-8 tracking-[-0.02em] text-neutral-900">
+                    <h3 className="mt-6 font-display text-2xl font-medium text-neutral-900">
                       {value.title}
                     </h3>
                     {value.description ? (
-                      <div className="mt-6 text-pretty text-base leading-6 tracking-[-0.02em] text-neutral-900/60">
+                      <div className="mt-3 text-pretty text-base text-neutral-600">
                         <PortableTextContent value={value.description} />
                       </div>
                     ) : null}

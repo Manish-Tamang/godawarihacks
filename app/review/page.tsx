@@ -117,7 +117,7 @@ export default function Review1Page() {
                     className="object-cover"
                   />
                 </div>
-                <p className="text-neutral-500">{team.description}</p>
+                <p className="text-neutral-600">{team.description}</p>
               </div>
 
               <div className="bg-neutral-50 p-5 sm:p-10">
@@ -142,7 +142,7 @@ export default function Review1Page() {
                   Godawari Hacks
                 </span>
               </p>
-              <p className="text-neutral-500">
+              <p className="text-neutral-600">
                 Celebrating innovation and creativity at Sushma Godawari
                 College.
               </p>
@@ -155,7 +155,7 @@ export default function Review1Page() {
                 height={80}
                 className="size-16 rounded-full border border-neutral-200 bg-neutral-100 object-cover"
               />
-              <p className="mt-3 text-xs text-neutral-500">
+              <p className="mt-3 text-xs text-neutral-600">
                 Event Coordinator: <br />
                 <span className="text-sm font-semibold text-neutral-700">
                   Manish Gole Tamang

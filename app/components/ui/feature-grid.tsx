@@ -35,7 +35,7 @@ export function FeatureItem({
       <div className="absolute -left-px top-0 h-full w-px bg-neutral-200" />
       {icon}
       <h3 className={cn("font-medium", icon && "mt-2")}>{title}</h3>
-      <div className="mt-3.5 space-y-1 text-neutral-500">{children}</div>
+      <div className="mt-3.5 space-y-1 text-neutral-600">{children}</div>
     </div>
   );
 }

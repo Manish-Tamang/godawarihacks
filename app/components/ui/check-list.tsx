@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { CheckIcon } from "../icons/ui-icons";
 
 export function CheckList({
   items,
@@ -7,11 +6,13 @@ export function CheckList({
   items: { _key: string; text: ReactNode }[];
 }) {
   return (
-    <ul className="space-y-2.5 text-neutral-500">
+    <ul className="space-y-2.5 text-neutral-600">
       {items.map((item) => (
-        <li key={item._key} className="flex items-start gap-2.5">
-          <CheckIcon className="mt-1 size-4 shrink-0 text-neutral-400" />
-          <span className="leading-relaxed">{item.text}</span>
+        <li key={item._key} className="flex items-start gap-3">
+          <span aria-hidden="true" className="flex h-[1lh] shrink-0 items-center">
+            <span className="size-1.5 rounded-full bg-neutral-400" />
+          </span>
+          <span>{item.text}</span>
         </li>
       ))}
     </ul>

@@ -22,7 +22,7 @@ export function MadeBy() {
               golecodes
             </a>
           </p>
-          <p className="text-pretty text-neutral-500">
+          <p className="text-pretty text-neutral-600">
             A +2 Science graduate of Sushma Godawari College (2024–2026 batch),
             passionate about full stack web app development.
           </p>

@@ -129,7 +129,7 @@ export default async function BlogPostPage({ params }: Props) {
           eyebrow={
             <nav
               aria-label="Breadcrumb"
-              className="flex items-center gap-1 text-xs text-neutral-500"
+              className="flex items-center gap-1 text-xs text-neutral-600"
             >
               <Link
                 href="/blog"
@@ -200,7 +200,7 @@ export default async function BlogPostPage({ params }: Props) {
                       {post.author.name}
                     </p>
                     {post.author.role && (
-                      <p className="text-neutral-500">{post.author.role}</p>
+                      <p className="text-neutral-600">{post.author.role}</p>
                     )}
                   </div>
                 </div>
@@ -208,7 +208,7 @@ export default async function BlogPostPage({ params }: Props) {
               {publishedLabel && post.publishedAt && (
                 <time
                   dateTime={post.publishedAt}
-                  className="block font-mono text-xs tabular-nums text-neutral-500"
+                  className="block font-mono text-xs tabular-nums text-neutral-600"
                 >
                   {publishedLabel}
                 </time>

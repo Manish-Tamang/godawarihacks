@@ -18,11 +18,11 @@ export function SplitHeading({
         className,
       )}
     >
-      <h2 className="max-w-[472px] text-pretty text-3xl font-medium tracking-[-0.02em] text-neutral-900">
+      <h2 className="max-w-[472px] text-pretty font-display text-3xl font-medium text-neutral-900">
         {title}
       </h2>
       {children && (
-        <div className="max-w-[500px] text-pretty text-lg leading-7 tracking-[-0.02em] text-neutral-500">
+        <div className="max-w-[500px] text-pretty text-lg text-neutral-600">
           {children}
         </div>
       )}

@@ -34,7 +34,7 @@ export function Field({
         {label}
       </label>
       {children}
-      {hint && <p className="mt-2 text-xs text-neutral-500">{hint}</p>}
+      {hint && <p className="mt-2 text-xs text-neutral-600">{hint}</p>}
     </div>
   );
 }

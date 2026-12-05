@@ -3,7 +3,6 @@ import { EncryptedText } from "./ui/encrypted-text";
 import { PortableTextContent } from "./PortableTextContent";
 import { Button } from "./ui/button";
 import { GridPattern } from "./ui/patterns";
-import { ArrowUpRightIcon } from "./icons/ui-icons";
 import type { RichTextValue } from "@/sanity/lib/portable-text";
 
 interface HeroProps {
@@ -40,26 +39,16 @@ export function Hero({
             href={collegeUrl || "https://www.facebook.com/sushmagodawari"}
             target="_blank"
             rel="noopener noreferrer"
-            className={`group flex items-center divide-x divide-neutral-300 rounded-full border border-neutral-300 bg-white text-xs font-medium drop-shadow-sm transition-colors duration-75 [--offset:10px] hover:bg-neutral-50 ${REVEAL}`}
+            className={`flex items-center gap-2 rounded-full bg-neutral-200 py-1 pl-1 pr-4 text-sm font-medium text-neutral-800 transition-colors duration-75 [--offset:10px] hover:bg-neutral-300 ${REVEAL}`}
           >
-            <span className="flex items-center gap-2 py-1.5 pl-1.5 pr-2.5 text-neutral-800">
-              <Image
-                className="size-5 rounded-full"
-                src="/sushma-logo.jpg"
-                alt="Sushma Godawari College Logo"
-                width={20}
-                height={20}
-              />
-              {collegeName || "Sushma Godawari College"} Presents
-            </span>
-            <span className="p-1.5 pl-2">
-              <span className="block rounded-full bg-neutral-100 p-0.5 text-neutral-500">
-                <ArrowUpRightIcon
-                  strokeWidth={3}
-                  className="size-2.5 transition-transform duration-100 group-hover:-translate-y-px group-hover:translate-x-px"
-                />
-              </span>
-            </span>
+            <Image
+              className="size-6 rounded-full"
+              src="/sushma-logo.jpg"
+              alt="Sushma Godawari College Logo"
+              width={24}
+              height={24}
+            />
+            {collegeName || "Sushma Godawari College"} Presents
           </a>
 
           <h1
@@ -74,7 +63,7 @@ export function Hero({
           </h1>
 
           <div
-            className={`mt-5 text-pretty text-base text-neutral-600 [--offset:10px] [animation-delay:200ms] sm:text-xl ${REVEAL}`}
+            className={`mt-6 max-w-xl text-pretty text-base text-neutral-800 [--offset:10px] [animation-delay:200ms] sm:text-lg ${REVEAL}`}
           >
             {tagline ? (
               <PortableTextContent value={tagline} />
@@ -87,7 +76,7 @@ export function Hero({
           </div>
 
           <div
-            className={`mt-3 text-pretty text-sm text-neutral-500 [--offset:10px] [animation-delay:250ms] sm:text-base ${REVEAL}`}
+            className={`mt-2 max-w-lg text-pretty text-sm text-neutral-600 [--offset:10px] [animation-delay:250ms] sm:text-base ${REVEAL}`}
           >
             {subtitle ? (
               <PortableTextContent value={subtitle} />
@@ -131,7 +120,7 @@ function HeroBackdrop({ background }: Pick<HeroProps, "background">) {
           height={background.height}
           priority
           sizes="1080px"
-          className="size-full object-cover opacity-[0.15] grayscale"
+          className="size-full object-cover opacity-[0.45] grayscale"
         />
       </div>
       <div className="pointer-events-none absolute inset-0 border-x border-grid-border [mask-image:linear-gradient(transparent,black)]" />

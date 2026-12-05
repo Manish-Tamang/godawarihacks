@@ -86,16 +86,16 @@ function ScheduleItem({
         <h3 className="pt-1 text-base font-medium text-neutral-900 md:text-lg">
           {event.title}
         </h3>
-        <p className="mt-1 text-sm text-neutral-500">
+        <p className="mt-1 text-sm text-neutral-600">
           {event.day} <span className="text-neutral-300">•</span> {event.time}
         </p>
         {event.description && (
-          <div className="mt-3 text-sm leading-relaxed text-neutral-500">
+          <div className="mt-3 text-sm text-neutral-600">
             <PortableTextContent value={event.description} />
           </div>
         )}
         {event.location && (
-          <p className="mt-3 flex items-center gap-1.5 text-sm text-neutral-500">
+          <p className="mt-3 flex items-center gap-1.5 text-sm text-neutral-600">
             <MapPinIcon className="size-3.5 shrink-0" />
             {event.location}
           </p>

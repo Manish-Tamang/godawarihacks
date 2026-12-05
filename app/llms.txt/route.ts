@@ -11,10 +11,10 @@ Godawari Hacks is the biggest highschool hackathon in Koshi Province, Nepal. It 
 
 ## Key Information
 
-- Event: Godawari Hacks
+- Event: Godawari Hacks 2.0
 - Duration: 24 hours
 - Location: Sushma Godawari College, Itahari-6, Sunsari, Nepal
-- Dates: 18th - 19th January 2026
+- Dates: To be announced (December 2026)
 - Organized by: Students of Sushma Godawari College (+2 Students)
 - Website: https://hack.godawari.edu.np
 

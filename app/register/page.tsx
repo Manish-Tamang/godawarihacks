@@ -214,7 +214,7 @@ export default function RegisterPage() {
         <h2 className="font-display text-xl font-medium text-neutral-900">
           Team Registration
         </h2>
-        <p className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-900">
+        <p className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
           We take your documents seriously. Submitted IDs and sensitive files
           are used only for verification, kept secure until the event, and then
           deleted.
@@ -419,7 +419,7 @@ export default function RegisterPage() {
                   className="rounded-md"
                 />
               </div>
-              <p className="mt-3 text-center font-mono text-xs text-neutral-500">
+              <p className="mt-3 text-center font-mono text-xs text-neutral-600">
                 NPR 2500 per team
               </p>
             </div>
@@ -429,7 +429,7 @@ export default function RegisterPage() {
                 <h3 className="font-medium text-neutral-900">
                   Payment Instructions
                 </h3>
-                <p className="mt-1 text-sm text-neutral-500">
+                <p className="mt-1 text-sm text-neutral-600">
                   Scan the QR code with your phone to make the payment of NPR
                   2500 per team.
                 </p>
@@ -437,7 +437,7 @@ export default function RegisterPage() {
               <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 rounded-lg border border-neutral-200 bg-white px-4 py-3 text-sm">
                 {BANK_DETAILS.map(({ label, value }) => (
                   <div key={label} className="contents">
-                    <dt className="text-neutral-500">{label}</dt>
+                    <dt className="text-neutral-600">{label}</dt>
                     <dd className="font-medium text-neutral-900 select-all">
                       {value}
                     </dd>
@@ -461,7 +461,7 @@ export default function RegisterPage() {
           <div className="space-y-4 rounded-xl border border-neutral-200 p-5">
             <div>
               <h3 className="font-medium text-neutral-900">Payment Proof</h3>
-              <p className="mt-1 text-sm text-neutral-500">
+              <p className="mt-1 text-sm text-neutral-600">
                 Upload a screenshot or photo of your payment receipt (NPR 2500
                 per team)
               </p>

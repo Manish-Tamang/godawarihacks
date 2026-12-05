@@ -61,7 +61,7 @@ export default async function RulesPage() {
         description={<p>{rulesPage?.description || DEFAULT_DESCRIPTION}</p>}
       >
         {lastUpdatedLabel && (
-          <p className="mt-4 font-mono text-xs tabular-nums text-neutral-500">
+          <p className="mt-4 font-mono text-xs tabular-nums text-neutral-600">
             Last updated {lastUpdatedLabel}
           </p>
         )}

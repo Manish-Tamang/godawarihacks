@@ -2,7 +2,6 @@ import Image from "next/image";
 import { urlFor } from "@/sanity/lib/image";
 import { GridSection } from "./ui/grid-section";
 import { SectionHeading } from "./ui/section-heading";
-import { CellGrid } from "./ui/cell-grid";
 import { PortableTextContent } from "./PortableTextContent";
 import type { RichTextValue } from "@/sanity/lib/portable-text";
 
@@ -49,7 +48,7 @@ const DEFAULT_PRIZES: PrizeData[] = [
   {
     _key: "participants",
     title: "All Participants",
-    description: "Exciting Prizes & Gift Hampers",
+    description: "Coding Stickers & Many More",
     gradient: "bg-gradient-to-t from-[#7852FA] to-[#BDAAFF]",
     image: "/icons/stickers.png",
   },
@@ -75,8 +74,8 @@ export function PrizePool({ title, description, prizes }: PrizePoolProps) {
         }
       />
 
-      <div className="mt-10 border-t border-grid-border bg-neutral-50 sm:mt-20">
-        <CellGrid className="grid-cols-2 lg:grid-cols-4">
+      <div className="mt-10 border-t border-grid-border sm:mt-20">
+        <div className="grid grid-cols-2 gap-2 p-2 sm:gap-3 sm:p-3 lg:grid-cols-4">
           {items.map((prize) => {
             const gradient =
               prize.gradientFrom && prize.gradientTo
@@ -89,33 +88,33 @@ export function PrizePool({ title, description, prizes }: PrizePoolProps) {
             return (
               <div
                 key={prize._key}
-                className="flex select-none flex-col items-center px-4 py-10 text-center"
+                className={`flex select-none flex-col items-center justify-center gap-2 rounded-2xl px-4 py-8 text-center md:gap-3 md:py-10 ${prize.gradient ?? ""}`}
+                style={gradient ? { background: gradient } : {}}
               >
-                <div
-                  className={`flex size-24 items-center justify-center rounded-2xl border border-black/5 p-3 shadow-sm ${prize.gradient ?? ""}`}
-                  style={gradient ? { background: gradient } : {}}
-                >
+                <div className="relative flex size-24 items-center justify-center">
                   {iconSrc ? (
                     <Image
                       src={iconSrc}
                       alt={prize.title}
                       width={100}
                       height={100}
-                      className="object-contain drop-shadow-md"
+                      className="relative object-contain"
                       draggable={false}
                     />
                   ) : null}
                 </div>
-                <p className="mt-6 font-medium text-neutral-900">
+                <p className="font-display text-lg font-semibold text-black">
                   {prize.title}
                 </p>
-                <p className="mt-1.5 font-mono text-sm text-neutral-500">
+                <p
+                  className={`font-bold text-black ${prize.amount ? "text-base" : "text-sm"}`}
+                >
                   {prize.amount ?? prize.description}
                 </p>
               </div>
             );
           })}
-        </CellGrid>
+        </div>
       </div>
     </GridSection>
   );
