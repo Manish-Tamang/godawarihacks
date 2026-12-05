@@ -4,6 +4,7 @@ import { GridSection } from "../components/ui/grid-section";
 import { PageHero } from "../components/ui/page-hero";
 import { Button } from "../components/ui/button";
 import { PortableTextContent } from "../components/PortableTextContent";
+import { OrganizerContacts } from "../components/OrganizerContacts";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { RULES_PAGE_QUERY } from "@/sanity/lib/queries";
 import { DEFAULT_RULES } from "@/sanity/lib/default-rules";
@@ -71,13 +72,14 @@ export default async function RulesPage() {
         <div className="min-w-0 flex-1 py-6 text-base leading-7 text-neutral-600 md:text-lg md:leading-8 lg:max-w-[640px] lg:pl-5">
           <PortableTextContent value={body} />
         </div>
-        <aside className="flex w-full flex-col gap-2 rounded-xl bg-neutral-50 p-6 sm:flex-row lg:sticky lg:top-20 lg:mt-6 lg:w-[340px] lg:shrink-0 lg:flex-col">
+        <aside className="flex w-full flex-col gap-2 rounded-xl bg-neutral-50 p-6 lg:sticky lg:top-20 lg:mt-6 lg:w-[340px] lg:shrink-0">
           <Button href="/register" className="w-full">
             Register Now
           </Button>
           <Button href="/contact" variant="secondary" className="w-full">
             Ask a Question
           </Button>
+          <OrganizerContacts className="mt-4 border-t border-neutral-200 pt-5" />
         </aside>
       </GridSection>
     </GridPageLayout>

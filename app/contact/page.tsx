@@ -1,14 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import { GridPageLayout } from "../components/GridPageLayout";
 import { FeedbackButton } from "../components/FeedbackButton";
 import { GridSection } from "../components/ui/grid-section";
 import { PageHero } from "../components/ui/page-hero";
 import { SplitHeading } from "../components/ui/split-heading";
-import { FeatureGrid, FeatureItem } from "../components/ui/feature-grid";
-import { Field, FormPanel, inputClassName } from "../components/ui/form";
+import { Field, inputClassName } from "../components/ui/form";
 import { buttonClassName } from "../components/ui/button";
 import {
   ChevronRightIcon,
@@ -18,16 +17,11 @@ import {
 } from "../components/icons/ui-icons";
 import { FacebookIcon } from "../components/icons/social-icons";
 import { useTurnstile } from "../lib/use-turnstile";
+import { ORGANIZER_CONTACTS } from "../data/organizers";
 
 const CONTACT_EMAIL = "hack@godawari.edu.np";
 
 const EMPTY_FORM = { name: "", email: "", subject: "", message: "" };
-
-const PHONE_CONTACTS = [
-  { name: "Grish Dahal", phone: "9807040261" },
-  { name: "Nawal Khanal", phone: "9824362029" },
-  { name: "Peshal Dhungana", phone: "9819060986" },
-];
 
 const FAQS = [
   {
@@ -131,6 +125,7 @@ export default function ContactPage() {
       }
     } catch (error) {
       setIsSubmitting(false);
+      resetTurnstile();
       const errorMessage =
         error instanceof Error
           ? error.message
@@ -157,143 +152,160 @@ export default function ContactPage() {
       <FeedbackButton />
 
       <PageHero
-        align="center"
-        icon={<MailIcon className="size-10" strokeWidth={1} />}
         title="Get in Touch"
         description={
           <p>
-            Have questions? Want to sponsor? Interested in volunteering?
-            We&apos;d love to hear from you!
+            Questions about registration, sponsorship or volunteering? Call an
+            organiser for a quick answer, or send us a message.
           </p>
         }
       />
 
-      <FormPanel>
-        <h2 className="font-display text-xl font-medium text-neutral-900">
-          Send us a Message
-        </h2>
-        <form onSubmit={handleSubmit} className="mt-6 grid grid-cols-1 gap-6">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            <Field label="Name *" htmlFor="name">
-              <input
-                type="text"
-                id="name"
-                name="name"
-                required
-                value={formData.name}
-                onChange={handleChange}
-                className={inputClassName}
-                placeholder="Your name"
-              />
-            </Field>
-            <Field label="Email *" htmlFor="email">
-              <input
-                type="email"
-                id="email"
-                name="email"
-                required
-                value={formData.email}
-                onChange={handleChange}
-                className={inputClassName}
-                placeholder="ramshyam@gmail.com"
-              />
-            </Field>
-          </div>
-          <Field label="Subject *" htmlFor="subject">
-            <select
-              id="subject"
-              name="subject"
-              required
-              value={formData.subject}
-              onChange={handleChange}
-              className={inputClassName}
-            >
-              <option value="">Select a subject</option>
-              <option value="general">General Inquiry</option>
-              <option value="sponsorship">Sponsorship</option>
-              <option value="volunteer">Volunteering</option>
-              <option value="media">Media & Press</option>
-              <option value="other">Other</option>
-            </select>
-          </Field>
-          <Field label="Message *" htmlFor="message">
-            <textarea
-              id="message"
-              name="message"
-              required
-              rows={6}
-              value={formData.message}
-              onChange={handleChange}
-              className={`${inputClassName} resize-none`}
-              placeholder="Tell us what's on your mind..."
-            />
-          </Field>
-
-          {/* Turnstile verification */}
-          <div ref={turnstileRef} id="cf-turnstile" />
-
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className={`${buttonClassName()} disabled:cursor-not-allowed disabled:border-neutral-200 disabled:bg-neutral-100 disabled:text-neutral-500 disabled:hover:ring-0`}
+      <GridSection innerClassName="grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div className="flex flex-col divide-y divide-grid-border border-b border-grid-border lg:border-b-0 lg:border-r">
+          <ContactBlock
+            icon={<PhoneIcon className="size-4" />}
+            title="Call an organiser"
+            note="Fastest for registration and payment questions."
           >
-            {isSubmitting ? "Sending..." : "Send Message"}
-          </button>
-        </form>
-      </FormPanel>
+            <ul className="space-y-2.5">
+              {ORGANIZER_CONTACTS.map(({ name, phone }) => (
+                <li
+                  key={phone}
+                  className="flex items-center justify-between gap-4"
+                >
+                  <span className="text-neutral-600">{name}</span>
+                  <a
+                    href={`tel:+977${phone}`}
+                    className={`tabular-nums ${LINK}`}
+                  >
+                    {phone}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </ContactBlock>
 
-      <GridSection innerClassName="px-5 py-12 sm:py-16">
-        <FeatureGrid className="mx-auto max-w-[800px]">
-          <FeatureItem icon={<MailIcon className="size-4" />} title="Email">
-            <p>
-              <a href={`mailto:${CONTACT_EMAIL}`} className={LINK}>
-                {CONTACT_EMAIL}
-              </a>
-            </p>
-          </FeatureItem>
-          <FeatureItem
-            icon={<MapPinIcon className="size-4" />}
-            title="Location"
+          <ContactBlock
+            icon={<MailIcon className="size-4" />}
+            title="Email"
+            note="We usually reply within a day or two."
           >
-            <p>Sushma Godawari College, Hall</p>
-            <p>Itahari-6, Sunsari, Nepal</p>
-          </FeatureItem>
-          <FeatureItem
+            <a href={`mailto:${CONTACT_EMAIL}`} className={LINK}>
+              {CONTACT_EMAIL}
+            </a>
+          </ContactBlock>
+
+          <ContactBlock
             icon={<FacebookIcon className="size-4" />}
-            title="Facebook page"
+            title="Facebook"
+            note="Event updates and announcements."
           >
-            <p>
-              <a
-                href="https://www.facebook.com/profile.php?id=61586598928514"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={LINK}
-              >
-                @Godawari Hacks
-              </a>
-            </p>
-            <p>Follow for updates</p>
-          </FeatureItem>
-        </FeatureGrid>
-
-        <FeatureGrid className="mx-auto mt-12 max-w-[800px] border-t border-grid-border pt-12">
-          {PHONE_CONTACTS.map(({ name, phone }) => (
-            <FeatureItem
-              key={phone}
-              icon={<PhoneIcon className="size-4" />}
-              title={name}
+            <a
+              href="https://www.facebook.com/profile.php?id=61586598928514"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={LINK}
             >
-              <p>
-                <a href={`tel:+977${phone}`} className={LINK}>
-                  {phone}
-                </a>
-              </p>
-            </FeatureItem>
-          ))}
-        </FeatureGrid>
+              @Godawari Hacks
+            </a>
+          </ContactBlock>
+
+          <ContactBlock
+            icon={<MapPinIcon className="size-4" />}
+            title="Visit us"
+          >
+            <p className="text-neutral-600">Sushma Godawari College, Hall</p>
+            <p className="text-neutral-600">Itahari-6, Sunsari, Nepal</p>
+            <a
+              href="#find-us"
+              className="group mt-2 inline-flex items-center gap-0.5 text-sm font-medium text-neutral-900 transition-colors hover:text-brand"
+            >
+              See the map
+              <ChevronRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" />
+            </a>
+          </ContactBlock>
+        </div>
+
+        <div className="p-6 sm:p-10">
+          <h2 className="font-display text-2xl font-medium text-neutral-900">
+            Send us a message
+          </h2>
+          <p className="mt-1 text-sm text-neutral-600">
+            Fill in the form and we&apos;ll get back to you by email.
+          </p>
+            <form onSubmit={handleSubmit} className="mt-8 grid grid-cols-1 gap-6">
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                <Field label="Name *" htmlFor="name">
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    required
+                    value={formData.name}
+                    onChange={handleChange}
+                    className={inputClassName}
+                    placeholder="Your name"
+                  />
+                </Field>
+                <Field label="Email *" htmlFor="email">
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    value={formData.email}
+                    onChange={handleChange}
+                    className={inputClassName}
+                    placeholder="ramshyam@gmail.com"
+                  />
+                </Field>
+              </div>
+              <Field label="Subject *" htmlFor="subject">
+                <select
+                  id="subject"
+                  name="subject"
+                  required
+                  value={formData.subject}
+                  onChange={handleChange}
+                  className={inputClassName}
+                >
+                  <option value="">Select a subject</option>
+                  <option value="general">General Inquiry</option>
+                  <option value="sponsorship">Sponsorship</option>
+                  <option value="volunteer">Volunteering</option>
+                  <option value="media">Media & Press</option>
+                  <option value="other">Other</option>
+                </select>
+              </Field>
+              <Field label="Message *" htmlFor="message">
+                <textarea
+                  id="message"
+                  name="message"
+                  required
+                  rows={6}
+                  value={formData.message}
+                  onChange={handleChange}
+                  className={`${inputClassName} resize-none`}
+                  placeholder="Tell us what's on your mind..."
+                />
+              </Field>
+
+              {/* Turnstile verification */}
+              <div ref={turnstileRef} id="cf-turnstile" />
+
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className={`${buttonClassName()} disabled:cursor-not-allowed disabled:border-neutral-200 disabled:bg-neutral-100 disabled:text-neutral-500 disabled:hover:ring-0`}
+              >
+                {isSubmitting ? "Sending..." : "Send Message"}
+              </button>
+            </form>
+        </div>
       </GridSection>
 
-      <GridSection innerClassName="pt-10 sm:pt-16">
+      <GridSection id="find-us" innerClassName="pt-10 sm:pt-16">
         <div className="flex flex-wrap items-end justify-between gap-3 px-5">
           <h2 className="font-display text-3xl font-medium text-neutral-900 sm:text-4xl">
             Find us
@@ -338,5 +350,28 @@ export default function ContactPage() {
         </SplitHeading>
       </GridSection>
     </GridPageLayout>
+  );
+}
+
+function ContactBlock({
+  icon,
+  title,
+  note,
+  children,
+}: {
+  icon: ReactNode;
+  title: string;
+  note?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="p-6 sm:px-10 sm:py-8">
+      <h2 className="flex items-center gap-2 font-medium text-neutral-900">
+        <span className="text-neutral-400">{icon}</span>
+        {title}
+      </h2>
+      {note && <p className="mt-1 text-sm text-neutral-600">{note}</p>}
+      <div className="mt-4">{children}</div>
+    </div>
   );
 }

@@ -38,7 +38,7 @@ export function RegisterSection({
         >
           Register Team
         </Button>
-        <Button href="#rules" variant="secondary">
+        <Button href="/rules" variant="secondary">
           View Rules
         </Button>
       </SectionHeading>

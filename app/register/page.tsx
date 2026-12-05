@@ -17,6 +17,7 @@ import {
 } from "../components/ui/form";
 import { buttonClassName } from "../components/ui/button";
 import { useTurnstile } from "../lib/use-turnstile";
+import { OrganizerContacts } from "../components/OrganizerContacts";
 
 interface TeamMember {
   name: string;
@@ -185,6 +186,7 @@ export default function RegisterPage() {
       resetTurnstile();
     } catch (error) {
       setIsSubmitting(false);
+      resetTurnstile();
       const errorMessage =
         error instanceof Error
           ? error.message
@@ -541,6 +543,7 @@ export default function RegisterPage() {
             </FeatureItem>
           ))}
         </FeatureGrid>
+        <OrganizerContacts className="mt-12 max-w-sm border-t border-grid-border pt-8" />
       </GridSection>
     </GridPageLayout>
   );
