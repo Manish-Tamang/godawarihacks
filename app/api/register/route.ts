@@ -3,6 +3,7 @@ import {NextRequest, NextResponse} from "next/server";
 import {getWriteClient} from "@/sanity/lib/writeClient";
 import {CURRENT_SEASON} from "@/sanity/lib/seasons";
 import {sendEmail} from "@/app/lib/mail";
+import {verifyTurnstile} from "@/app/lib/turnstile";
 
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
 const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/jpg", "image/png"];
@@ -15,22 +16,6 @@ interface PendingMember {
   phone: string;
   documentType: string;
   document: File;
-}
-
-async function verifyTurnstile(token: string | null, ip: string | null) {
-  const secret = process.env.CLOUDFLARE_TURNSTILE_SECRET_KEY;
-  if (!secret) return true;
-  if (!token) return false;
-
-  const body = new URLSearchParams({secret, response: token});
-  if (ip) body.set("remoteip", ip);
-
-  const res = await fetch(
-    "https://challenges.cloudflare.com/turnstile/v0/siteverify",
-    {method: "POST", body},
-  );
-  const result = (await res.json()) as {success?: boolean};
-  return result.success === true;
 }
 
 async function uploadAsset(

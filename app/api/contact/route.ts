@@ -1,4 +1,5 @@
 import { sendEmail } from "@/app/lib/mail";
+import { verifyTurnstile } from "@/app/lib/turnstile";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(request: NextRequest) {
@@ -13,26 +14,14 @@ export async function POST(request: NextRequest) {
             );
         }
 
-        // Verify turnstile token
-        const verifyResponse = await fetch(
-            "https://challenges.cloudflare.com/turnstile/v0/siteverify",
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    secret: process.env.CLOUDFLARE_TURNSTILE_SECRET_KEY,
-                    response: turnstileToken,
-                }),
-            }
+        const turnstileOk = await verifyTurnstile(
+            turnstileToken,
+            request.headers.get("cf-connecting-ip"),
         );
 
-        const verifyData = await verifyResponse.json();
-
-        if (!verifyData.success) {
+        if (!turnstileOk) {
             return NextResponse.json(
-                { success: false, message: "Verification failed" },
+                { success: false, message: "Verification failed. Please complete the check again." },
                 { status: 400 }
             );
         }
