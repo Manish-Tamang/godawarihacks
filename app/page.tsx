@@ -223,7 +223,7 @@ export default async function Home() {
       />
       <PhotoGrid />
       <Stats stats={homePage?.stats} />
-      <RegisterSection />
+      <RegisterSection isRegistrationOpen={isRegistrationOpen} />
       <Commitment
         title={homePage?.commitment?.title}
         description={homePage?.commitment?.description}

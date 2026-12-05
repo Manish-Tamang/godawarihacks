@@ -1,31 +1,21 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import { GridSection } from "./ui/grid-section";
 import { SectionHeading } from "./ui/section-heading";
 import { Button } from "./ui/button";
 
-export function RegisterSection() {
-  const [daysUntil, setDaysUntil] = useState<number>(0);
-
-  useEffect(() => {
-    const hackathonDate = new Date("2026-01-18T11:00:00");
-    const today = new Date();
-
-    today.setHours(0, 0, 0, 0);
-    hackathonDate.setHours(0, 0, 0, 0);
-
-    const diffTime = hackathonDate.getTime() - today.getTime();
-    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-
-    setDaysUntil(Math.max(0, diffDays));
-  }, []);
-
+export function RegisterSection({
+  isRegistrationOpen,
+}: {
+  isRegistrationOpen: boolean;
+}) {
   return (
     <GridSection innerClassName="px-4 py-20">
       <SectionHeading
         align="center"
-        title="Registration Closed!"
+        title={
+          isRegistrationOpen
+            ? "Registration is Open!"
+            : "Registration Closed!"
+        }
         description={
           <>
             <span
@@ -35,13 +25,17 @@ export function RegisterSection() {
               🎉
             </span>
             <span className="font-medium text-neutral-600">
-              {daysUntil} {daysUntil === 1 ? "Day" : "Days"} until Godawari
-              Hacks
+              {isRegistrationOpen
+                ? "Register your team for Godawari Hacks 2.0"
+                : "Registration for Godawari Hacks 2.0 opens soon"}
             </span>
           </>
         }
       >
-        <Button href="/" disabled>
+        <Button
+          href={isRegistrationOpen ? "/register" : "/"}
+          disabled={!isRegistrationOpen}
+        >
           Register Team
         </Button>
         <Button href="#rules" variant="secondary">

@@ -23,6 +23,16 @@ export const teamRegistrationType = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: 'institution',
+      title: 'College / Institution',
+      type: 'string',
+    }),
+    defineField({
+      name: 'address',
+      title: 'Address',
+      type: 'string',
+    }),
+    defineField({
       name: 'season',
       title: 'Season',
       type: 'string',
@@ -103,13 +113,14 @@ export const teamRegistrationType = defineType({
       season: 'season',
       status: 'status',
       memberCount: 'members.length',
+      institution: 'institution',
       media: 'paymentScreenshot',
     },
-    prepare({title, season, status, memberCount, media}) {
+    prepare({title, season, status, memberCount, institution, media}) {
       const size = memberCount ?? 0
       return {
         title: `[${season ?? '—'}] ${title}`,
-        subtitle: `${status ?? 'pending'} · ${size} member${size === 1 ? '' : 's'}`,
+        subtitle: `${status ?? 'pending'} · ${size} member${size === 1 ? '' : 's'}${institution ? ` · ${institution}` : ''}`,
         media,
       }
     },

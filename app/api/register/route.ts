@@ -68,6 +68,15 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const institution = (formData.get("institution") as string)?.trim();
+    const address = (formData.get("address") as string)?.trim();
+    if (!institution || !address) {
+      return NextResponse.json(
+        {error: "College/institution name and address are required"},
+        {status: 400},
+      );
+    }
+
     const memberCount = parseInt(formData.get("memberCount") as string) || 3;
     if (memberCount < 1 || memberCount > 4) {
       return NextResponse.json(
@@ -157,6 +166,8 @@ export async function POST(request: NextRequest) {
     const registration = await getWriteClient().create({
       _type: "teamRegistration",
       teamName,
+      institution,
+      address,
       season: CURRENT_SEASON,
       status: "pending",
       registeredAt: new Date().toISOString(),

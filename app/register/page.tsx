@@ -28,6 +28,8 @@ interface TeamMember {
 
 export default function RegisterPage() {
   const [teamName, setTeamName] = useState("");
+  const [institution, setInstitution] = useState("");
+  const [address, setAddress] = useState("");
   const [memberCount, setMemberCount] = useState<number>(3);
   const [members, setMembers] = useState<TeamMember[]>([
     { name: "", email: "", phone: "", document: null, documentType: "" },
@@ -84,6 +86,12 @@ export default function RegisterPage() {
       return;
     }
 
+    if (!institution.trim() || !address.trim()) {
+      toast.error("Please enter your college/institution name and address");
+      setIsSubmitting(false);
+      return;
+    }
+
     if (memberCount < 1 || memberCount > 4) {
       toast.error("Please select between 1 to 4 team members");
       setIsSubmitting(false);
@@ -121,6 +129,8 @@ export default function RegisterPage() {
     // Simulate form submission (replace with actual API call)
     const formData = new FormData();
     formData.append("teamName", teamName);
+    formData.append("institution", institution);
+    formData.append("address", address);
     formData.append("memberCount", memberCount.toString());
     formData.append("turnstileToken", turnstileToken);
     formData.append("paymentScreenshot", paymentScreenshot);
@@ -157,6 +167,8 @@ export default function RegisterPage() {
 
       // Reset form
       setTeamName("");
+      setInstitution("");
+      setAddress("");
       setMemberCount(3);
       const emptyMembers: TeamMember[] = [];
       for (let i = 0; i < 4; i++) {
@@ -192,8 +204,8 @@ export default function RegisterPage() {
         title="Register Your Team"
         description={
           <p>
-            Join Godawari Hacks! Register your team of 4 members and get ready
-            for an amazing coding experience.
+            Registration for Godawari Hacks 2.0 is open! Register your team of
+            up to 4 members and get ready for an amazing coding experience.
           </p>
         }
       />
@@ -220,6 +232,36 @@ export default function RegisterPage() {
               placeholder="Enter your team name"
             />
           </Field>
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <Field
+              label="College / Institution Name *"
+              htmlFor="institution"
+              hint="One per team"
+            >
+              <input
+                type="text"
+                id="institution"
+                required
+                value={institution}
+                onChange={(e) => setInstitution(e.target.value)}
+                className={inputClassName}
+                placeholder="e.g. Sushma Godawari College"
+              />
+            </Field>
+
+            <Field label="Address *" htmlFor="address" hint="One per team">
+              <input
+                type="text"
+                id="address"
+                required
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
+                className={inputClassName}
+                placeholder="e.g. Itahari-6, Sunsari"
+              />
+            </Field>
+          </div>
 
           <Field
             label="Number of Team Members *"
@@ -370,9 +412,9 @@ export default function RegisterPage() {
               </h3>
               <div className="rounded-xl border border-neutral-200 bg-white p-3 shadow-sm">
                 <Image
-                  src="/ganesh-qr.jpg"
-                  alt="Payment QR Code"
-                  width={200}
+                  src="/nabil-qr.jpg"
+                  alt="Nabil Bank payment QR code for Bishnu Prasad Dhungana"
+                  width={232}
                   height={200}
                   className="rounded-md"
                 />
@@ -392,6 +434,16 @@ export default function RegisterPage() {
                   2500 per team.
                 </p>
               </div>
+              <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 rounded-lg border border-neutral-200 bg-white px-4 py-3 text-sm">
+                {BANK_DETAILS.map(({ label, value }) => (
+                  <div key={label} className="contents">
+                    <dt className="text-neutral-500">{label}</dt>
+                    <dd className="font-medium text-neutral-900 select-all">
+                      {value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
               <ol className="space-y-3">
                 {PAYMENT_STEPS.map((step, index) => (
                   <li key={step} className="flex gap-3">
@@ -494,8 +546,14 @@ export default function RegisterPage() {
   );
 }
 
+const BANK_DETAILS = [
+  { label: "Account name", value: "Bishnu Prasad Dhungana" },
+  { label: "Bank", value: "Nabil Bank" },
+  { label: "Account no.", value: "15910017504719" },
+];
+
 const PAYMENT_STEPS = [
-  "Scan the QR code using Esewa, Fonepay or any Other Banking App.(Make sure to send Fee to Ganesh Sahau)",
+  "Scan the QR code using eSewa, Fonepay or any banking app, or transfer to the Nabil Bank account above (account name: Bishnu Prasad Dhungana)",
   "Enter the amount NPR 2500 for your team",
   "Complete the payment and take a screenshot of the receipt",
   "Upload the payment receipt screenshot below",
