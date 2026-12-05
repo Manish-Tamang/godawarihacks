@@ -249,7 +249,7 @@ export default async function Home() {
       <GridSection id="team" innerClassName="pt-20">
         <Team
           title="Meet the team"
-          description="The students building Godawari Hacks 26/27, from planning and partnerships to logistics and tech, working to make this edition our biggest one yet."
+          description="The students building Godawari Hacks 2.0, from planning and partnerships to logistics and tech, working to make this edition our biggest one yet."
           members={teamMembers}
         />
       </GridSection>
