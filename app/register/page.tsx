@@ -206,8 +206,9 @@ export default function RegisterPage() {
         title="Register Your Team"
         description={
           <p>
-            Registration for Godawari Hacks 2.0 is open! Register your team of
-            up to 4 members and get ready for an amazing coding experience.
+            Registration for Godawari Hacks 2.0 (26th - 27th December 2026) is
+            open! Register your team of up to 4 members and get ready for an
+            amazing coding experience.
           </p>
         }
       />
@@ -216,7 +217,12 @@ export default function RegisterPage() {
         <h2 className="font-display text-xl font-medium text-neutral-900">
           Team Registration
         </h2>
-        <p className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+        <p className="mt-4 rounded-lg border border-brand/20 bg-brand/5 px-4 py-3 text-sm text-neutral-800">
+          <strong className="font-medium text-neutral-900">Who can join:</strong>{" "}
+          only +2 students, and students who passed +2 last year and are now in
+          the first semester of a bachelor&rsquo;s degree.
+        </p>
+        <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
           We take your documents seriously. Submitted IDs and sensitive files
           are used only for verification, kept secure until the event, and then
           deleted.
@@ -566,6 +572,10 @@ const GUIDELINES = [
   {
     title: "Team Requirements",
     items: [
+      {
+        _key: "t0",
+        text: "Open only to +2 students and last year's +2 pass-outs now in their first semester of a bachelor's degree",
+      },
       {
         _key: "t1",
         text: "Teams can have 1 to 4 members (flexible team size)",

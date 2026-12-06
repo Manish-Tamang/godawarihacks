@@ -31,7 +31,7 @@ export const DEFAULT_RULES: RichTextValue = [
   ),
 
   h2('Eligibility'),
-  item('Participants must be currently enrolled high school (+2 or equivalent) students.'),
+  item('Godawari Hacks 2.0 is open only to currently enrolled +2 (or equivalent) students, and to students who passed +2 last year and are now in the first semester of a bachelor’s degree.'),
   item('Each participant must carry a valid student ID and present it at check-in.'),
   item('A participant may be a member of only one team.'),
 

@@ -57,7 +57,7 @@ export function Venue({ venue }: { venue?: VenueData | null }) {
               <p>{venue?.address || "Itahari-6, Sunsari"}</p>
             </VenueDetail>
             <VenueDetail icon={<CalendarIcon className="size-4" />} label="Dates">
-              <p>{venue?.dates || "To be announced"}</p>
+              <p>{venue?.dates || "26th - 27th December 2026"}</p>
             </VenueDetail>
             <VenueDetail icon={<MapPinIcon className="size-4" />} label="Location">
               <p>{venue?.plusCode || "M73G+JXP, Mahendra Hwy, Itahari 56705"}</p>

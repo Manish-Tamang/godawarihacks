@@ -178,8 +178,8 @@ export default async function Home() {
     description:
       toPlainText(homePage?.tagline) ||
       "Join highschool teams of passionate students for an epic 24-hour coding hackathon.",
-    startDate: homePage?.startDate || "2026-01-18T09:00:00+05:45",
-    endDate: homePage?.endDate || "2026-01-19T17:30:00+05:45",
+    startDate: homePage?.startDate || "2026-12-26T09:00:00+05:45",
+    endDate: homePage?.endDate || "2026-12-27T17:30:00+05:45",
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     location: {
