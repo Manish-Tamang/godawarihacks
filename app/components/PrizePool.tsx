@@ -106,16 +106,47 @@ export function PrizePool({ title, description, prizes }: PrizePoolProps) {
                 <p className="font-display text-lg font-semibold text-black">
                   {prize.title}
                 </p>
-                <p
-                  className={`font-bold text-black ${prize.amount ? "text-base" : "text-sm"}`}
-                >
-                  {prize.amount ?? prize.description}
-                </p>
+                {prize.amount ? (
+                  <p className="flex items-center gap-1.5 text-base font-bold text-black">
+                    {prize.amount}
+                    <PrizeWorthTooltip id={`prize-worth-${prize._key}`} />
+                  </p>
+                ) : (
+                  <p className="text-sm font-bold text-black">
+                    {prize.description}
+                  </p>
+                )}
               </div>
             );
           })}
         </div>
       </div>
     </GridSection>
+  );
+}
+
+function PrizeWorthTooltip({ id }: { id: string }) {
+  return (
+    <span className="group/tip relative inline-flex">
+      <button
+        type="button"
+        aria-label="What prize worth means"
+        aria-describedby={id}
+        className="flex size-5 items-center justify-center rounded-full bg-black/10 text-black/70 outline-none transition-colors hover:bg-black/20 focus-visible:ring-2 focus-visible:ring-black/40"
+      >
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" aria-hidden="true" className="size-3">
+          <path d="M8 7v4.5" />
+          <circle cx="8" cy="4.75" r=".6" fill="currentColor" stroke="none" />
+        </svg>
+      </button>
+      <span
+        role="tooltip"
+        id={id}
+        className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 w-56 -translate-x-1/2 translate-y-1 rounded-lg bg-neutral-900 px-3 py-2 text-left text-xs font-normal leading-5 text-white opacity-0 shadow-lg transition-[opacity,transform] group-hover/tip:translate-y-0 group-hover/tip:opacity-100 group-focus-within/tip:translate-y-0 group-focus-within/tip:opacity-100"
+      >
+        &ldquo;Worth&rdquo; is the total value of the prize, including gifts,
+        goodies and other rewards. It is not the amount of cash given.
+      </span>
+    </span>
   );
 }

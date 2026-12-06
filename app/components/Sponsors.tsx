@@ -131,6 +131,28 @@ function SponsorCell({
   );
 }
 
+const PLACEHOLDER_ROWS = [
+  { id: "platinum", label: "Title sponsor", count: 1 },
+  { id: "gold", label: "Gold sponsor", count: 2 },
+  { id: "silver", label: "Silver sponsor", count: 3 },
+] as const;
+
+function PlaceholderCell({ label, cell }: { label: string; cell: string }) {
+  return (
+    <a
+      href="/contact"
+      className={`group flex flex-col items-center justify-center gap-1 bg-white px-6 text-center transition-colors hover:bg-neutral-50 ${cell}`}
+    >
+      <span className="font-mono text-xs uppercase tracking-wider text-neutral-500">
+        {label}
+      </span>
+      <span className="text-base font-medium text-neutral-400 transition-colors group-hover:text-brand md:text-lg">
+        Your logo here
+      </span>
+    </a>
+  );
+}
+
 export function Sponsors({ sponsors }: { sponsors?: SponsorData[] }) {
   const grouped = groupSponsors(sponsors ?? []);
   const rows = TIERS.map((tier) => ({
@@ -146,12 +168,28 @@ export function Sponsors({ sponsors }: { sponsors?: SponsorData[] }) {
         title="Our Sponsors"
         description={
           <p>
-            We wouldn&apos;t be able to do what we do without the support of our
-            generous sponsors.
+            {rows.length === 0
+              ? "Sponsors for Godawari Hacks 2.0 will be announced soon. These spots are open for your brand."
+              : "We wouldn\u2019t be able to do what we do without the support of our generous sponsors."}
           </p>
         }
       />
       <div className="mt-12 divide-y divide-grid-border border-y border-grid-border">
+        {rows.length === 0 &&
+          PLACEHOLDER_ROWS.map((placeholder) => {
+            const tier = TIERS.find((t) => t.id === placeholder.id)!;
+            return (
+              <CellGrid key={placeholder.id} className={tier.grid}>
+                {Array.from({ length: placeholder.count }, (_, i) => (
+                  <PlaceholderCell
+                    key={i}
+                    label={placeholder.label}
+                    cell={tier.cell}
+                  />
+                ))}
+              </CellGrid>
+            );
+          })}
         {rows.map((row) => (
           <CellGrid key={row.id} className={row.grid}>
             {row.sponsors.map((sponsor) => (
