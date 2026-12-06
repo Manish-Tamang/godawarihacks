@@ -23,7 +23,7 @@ export const venueType = defineType({
     }),
     defineField({
       name: 'dates',
-      description: 'Display text for dates (e.g. "18th - 19th January 2026")',
+      description: 'Display text for dates (e.g. "26th - 27th December 2026")',
       type: 'string',
     }),
     defineField({
