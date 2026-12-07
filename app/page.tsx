@@ -11,6 +11,7 @@ import { CollegeAbout } from "./components/CollegeAbout";
 import { HackathonDiaries } from "./components/HackathonDiaries";
 import { Schedule } from "./components/Schedule";
 import { Sponsors } from "./components/Sponsors";
+import { Faq } from "./components/Faq";
 import { Team } from "./components/Team";
 import { InstagramFeed } from "./components/InstagramFeed";
 import { CallToAction } from "./components/CallToAction";
@@ -254,6 +255,7 @@ export default async function Home() {
         />
       </GridSection>
       <InstagramFeed />
+      <Faq />
       <CallToAction />
       <MadeBy />
     </GridPageLayout>
