@@ -224,7 +224,10 @@ export default async function Home() {
       />
       <PhotoGrid />
       <Stats stats={homePage?.stats} />
-      <RegisterSection isRegistrationOpen={isRegistrationOpen} />
+      <RegisterSection
+        isRegistrationOpen={isRegistrationOpen}
+        startDate={homePage?.startDate || "2026-12-26T09:00:00+05:45"}
+      />
       <Commitment
         title={homePage?.commitment?.title}
         description={homePage?.commitment?.description}

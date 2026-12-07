@@ -1,11 +1,14 @@
 import { GridSection } from "./ui/grid-section";
 import { SectionHeading } from "./ui/section-heading";
 import { Button } from "./ui/button";
+import { DaysUntil } from "./DaysUntil";
 
 export function RegisterSection({
   isRegistrationOpen,
+  startDate,
 }: {
   isRegistrationOpen: boolean;
+  startDate: string;
 }) {
   return (
     <GridSection innerClassName="px-4 py-20">
@@ -29,6 +32,7 @@ export function RegisterSection({
                 ? "Register your team for Godawari Hacks 2.0"
                 : "Registration for Godawari Hacks 2.0 opens soon"}
             </span>
+            <DaysUntil date={startDate} />
           </>
         }
       >
