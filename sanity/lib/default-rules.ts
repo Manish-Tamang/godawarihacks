@@ -37,6 +37,7 @@ export const DEFAULT_RULES: RichTextValue = [
 
   h2('Teams'),
   item('Teams can have 1 to 4 members.'),
+  item('Team members do not need to be from the same school or college. Students from different institutions can form a team together.'),
   item('Team members cannot be changed after registration is approved, except with permission from the organizers.'),
   item('Every team must have at least one member present at the venue throughout the hackathon.'),
 
