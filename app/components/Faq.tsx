@@ -17,6 +17,16 @@ const FAQS: { question: string; answer: ReactNode }[] = [
       "Not at all! We welcome developers of all skill levels. Whether you're a beginner or an expert, you'll find value in participating.",
   },
   {
+    question: "Who can take part?",
+    answer:
+      "Godawari Hacks 2.0 is open to +2 students, and to students who passed +2 last year and are now in the first semester of a bachelor's degree.",
+  },
+  {
+    question: "Do all team members need to be from the same college?",
+    answer:
+      "No. Team members do not need to be from the same school or college. Students from different institutions can form a team together.",
+  },
+  {
     question: "Can I participate as an individual?",
     answer:
       "While we encourage team participation, individual participants are welcome. You can also form teams at the event during the team formation session.",
