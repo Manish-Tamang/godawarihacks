@@ -285,8 +285,6 @@ export default async function AboutPage() {
           />
         </GridSection>
       )}
-
-      {/* Grey band with dashed rails, like dub's "Life at Dub". */}
       <section className="relative w-full overflow-hidden bg-neutral-50 px-4">
         <div
           aria-hidden="true"
