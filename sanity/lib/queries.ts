@@ -330,7 +330,7 @@ export const BLOG_POSTS_QUERY = defineQuery(
       asset->{_id, url, metadata{lqip, dimensions}},
       alt
     },
-    author->{name, image{asset->{_id, url}}},
+    author->{name, "image": coalesce(avatar, image){asset->{_id, url}}},
     publishedAt,
     tags
   }`,
@@ -346,8 +346,14 @@ export const BLOG_POST_QUERY = defineQuery(
       asset->{_id, url, metadata{lqip, dimensions}},
       alt
     },
-    body,
-    author->{name, image{asset->{_id, url}}, role},
+    body[]{
+      ...,
+      _type == "image" => {
+        ...,
+        asset->{_id, url, metadata{lqip, dimensions}}
+      }
+    },
+    author->{name, "image": coalesce(avatar, image){asset->{_id, url}}, role},
     publishedAt,
     tags,
     seo
