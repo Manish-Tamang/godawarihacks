@@ -12,6 +12,8 @@ import { urlFor } from "@/sanity/lib/image";
 import { PortableTextContent } from "../../components/PortableTextContent";
 import type { RichTextValue } from "@/sanity/lib/portable-text";
 import type { Article, WithContext } from "schema-dts";
+import { highlightCodeBlocks } from "../../lib/highlight";
+import { extractHeadings } from "../../lib/heading-id";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -93,6 +95,9 @@ export default async function BlogPostPage({ params }: Props) {
 
   if (!post) notFound();
 
+  const body = await highlightCodeBlocks(post.body);
+  const headings = extractHeadings(post.body);
+
   const jsonLd: WithContext<Article> = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -170,7 +175,7 @@ export default async function BlogPostPage({ params }: Props) {
         <GridSection innerClassName="flex flex-col-reverse gap-8 px-4 py-5 sm:px-5 lg:flex-row lg:items-start lg:gap-14">
           <div className="min-w-0 flex-1 py-6 lg:max-w-[640px] lg:pl-5">
             <div className="text-base leading-7 text-neutral-600 md:text-lg md:leading-8">
-              <PortableTextContent value={post.body} />
+              <PortableTextContent value={body} />
             </div>
             <Link
               href="/blog"
@@ -182,8 +187,9 @@ export default async function BlogPostPage({ params }: Props) {
 
           {(post.author ||
             publishedLabel ||
+            headings.length > 0 ||
             (post.tags && post.tags.length > 0)) && (
-            <aside className="w-full space-y-6 rounded-xl bg-neutral-50 p-6 lg:sticky lg:top-20 lg:mt-6 lg:w-[340px] lg:shrink-0">
+            <aside className="w-full space-y-6 rounded-xl bg-neutral-50 p-6 lg:sticky lg:top-20 lg:mt-6 lg:w-[340px] lg:shrink-0 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">
               {post.author && (
                 <div className="flex items-center gap-3">
                   {post.author.image?.asset?.url && (
@@ -224,6 +230,28 @@ export default async function BlogPostPage({ params }: Props) {
                     </span>
                   ))}
                 </div>
+              )}
+              {headings.length > 1 && (
+                <nav
+                  aria-label="On this page"
+                  className="hidden border-t border-neutral-200 pt-5 lg:block"
+                >
+                  <p className="mb-3 text-xs font-medium uppercase tracking-wider text-neutral-500">
+                    On this page
+                  </p>
+                  <ol className="space-y-2 text-sm">
+                    {headings.map((heading) => (
+                      <li key={heading.id}>
+                        <a
+                          href={`#${heading.id}`}
+                          className="block leading-snug text-neutral-600 transition-colors hover:text-brand"
+                        >
+                          {heading.text}
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
               )}
             </aside>
           )}
