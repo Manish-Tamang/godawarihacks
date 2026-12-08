@@ -76,6 +76,7 @@ type HomePageData = {
       gradientTo?: string;
     }>;
   };
+  collegeVideo?: { url?: string; poster?: string } | null;
   about?: {
     title?: string;
     description?: RichTextValue;
@@ -245,7 +246,10 @@ export default async function Home() {
         values={homePage?.about?.values}
         expectations={homePage?.about?.expectations}
       />
-      <CollegeAbout />
+      <CollegeAbout
+        videoUrl={homePage?.collegeVideo?.url}
+        posterUrl={homePage?.collegeVideo?.poster}
+      />
       <HackathonDiaries gallery={homePage?.photoGallery} />
       <Schedule events={scheduleEvents} />
       <Sponsors sponsors={sponsors} />

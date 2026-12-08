@@ -121,6 +121,10 @@ export const HOME_PAGE_QUERY = defineQuery(
         gradientTo
       }
     },
+    collegeVideo{
+      "url": file.asset->url,
+      "poster": poster.asset->url
+    },
     about{
       title,
       description,

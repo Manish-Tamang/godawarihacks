@@ -141,6 +141,17 @@ export const homePageType = defineType({
       options: {collapsible: true, collapsed: true},
     }),
     defineField({
+      name: 'collegeVideo',
+      title: 'College video',
+      description: 'Plays muted on loop in the "About Sushma Godawari College" section. Use a web-ready MP4 (H.264, faststart).',
+      type: 'object',
+      group: sections,
+      fields: [
+        defineField({name: 'file', title: 'Video', type: 'file', options: {accept: 'video/mp4'}}),
+        defineField({name: 'poster', title: 'Poster image', type: 'image', description: 'Shown while the video loads.'}),
+      ],
+    }),
+    defineField({
       name: 'about',
       title: 'About',
       type: 'aboutSection',

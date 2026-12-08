@@ -1,12 +1,12 @@
-"use client";
 
-import Video from "next-video";
 import { GridSection } from "./ui/grid-section";
 import { SectionHeading } from "./ui/section-heading";
 import { CheckList } from "./ui/check-list";
 
 const COLLEGE_VIDEO_URL =
-  "https://gijsdu2tbgehdfyf.public.blob.vercel-storage.com/sushma-ai-bootcamp.mp4";
+  "https://cdn.sanity.io/files/mnjbg3uj/production/b8addec7b58af1436f12817ce6e55827f323d89d.mp4";
+const COLLEGE_VIDEO_POSTER =
+  "https://cdn.sanity.io/images/mnjbg3uj/production/a7639c6bc6bbfc65dbdb6c7d0a31bed81da59ae6-1280x720.jpg";
 
 const programs = [
   {
@@ -31,7 +31,13 @@ const facilities = [
   { _key: "f4", text: "Canteen and first aid facilities" },
 ];
 
-export function CollegeAbout() {
+export function CollegeAbout({
+  videoUrl,
+  posterUrl,
+}: {
+  videoUrl?: string;
+  posterUrl?: string;
+}) {
   return (
     <GridSection id="college" innerClassName="pt-10 sm:pt-20">
       <SectionHeading
@@ -67,14 +73,15 @@ export function CollegeAbout() {
       <div className="mt-10 border-y border-grid-border bg-neutral-50 px-4 py-8 sm:mt-16 sm:px-8 sm:py-12">
         <div className="mx-auto max-w-[940px] rounded-2xl border border-neutral-200 bg-white/50 p-2 shadow-sm">
           <div className="overflow-hidden rounded-xl bg-neutral-900">
-            <Video
-              src={COLLEGE_VIDEO_URL}
+            <video
+              src={videoUrl || COLLEGE_VIDEO_URL}
+              poster={posterUrl || COLLEGE_VIDEO_POSTER}
               autoPlay
               muted
               loop
               playsInline
-              controls={false}
-              className="aspect-video w-full"
+              preload="metadata"
+              className="aspect-video w-full object-cover"
             />
           </div>
         </div>
