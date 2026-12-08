@@ -13,8 +13,17 @@ export async function sanityFetch<T>({
   tags?: string[]
 }): Promise<T> {
   const isDev = process.env.NODE_ENV === "development"
+  const token = process.env.SANITY_WRITE_TOKEN
+  const previewDrafts =
+    isDev && process.env.SANITY_PREVIEW_DRAFTS === "true" && !!token
 
-  return client.withConfig({useCdn: !isDev}).fetch<T>(query, params, {
+  return client
+    .withConfig(
+      previewDrafts
+        ? {useCdn: false, token, perspective: "drafts"}
+        : {useCdn: !isDev},
+    )
+    .fetch<T>(query, params, {
     next: {
       revalidate: isDev ? 0 : revalidate,
       tags,
