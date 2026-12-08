@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./public/logo-godawari-hacks-nobg.png" alt="Godawari Hacks logo" width="120">
+</p>
+
 <h1 align="center">Godawari Hacks</h1>
 
 <p align="center">
