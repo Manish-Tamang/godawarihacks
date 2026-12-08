@@ -34,6 +34,12 @@ export const teamMemberType = defineType({
       ],
     }),
     defineField({
+      name: 'avatar',
+      title: 'Blog avatar',
+      description: 'Shown next to blog posts by this person. Falls back to the image above.',
+      type: 'image',
+    }),
+    defineField({
       name: 'order',
       title: 'Display Order',
       type: 'number',
