@@ -12,6 +12,9 @@ export const CODE_LANGUAGES = [
   {title: 'CSS', value: 'css'},
   {title: 'Python', value: 'python'},
   {title: 'SQL', value: 'sql'},
+  {title: 'Diff', value: 'diff'},
+  {title: 'Markdown', value: 'markdown'},
+  {title: 'YAML', value: 'yaml'},
 ] as const
 
 export const codeBlockType = defineType({
