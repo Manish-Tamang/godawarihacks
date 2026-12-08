@@ -8,6 +8,8 @@ import {
 import { urlFor } from "@/sanity/lib/image";
 import type { RichTextValue } from "@/sanity/lib/portable-text";
 import { cx } from "../lib/utils";
+import { blockText, headingId } from "../lib/heading-id";
+import { CopyButton } from "./ui/copy-button";
 
 /**
  * Shared Portable Text renderer used everywhere rich text from Sanity is shown.
@@ -29,23 +31,49 @@ const BUTTON_VARIANTS: Record<string, string> = {
   link: "text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand",
 };
 
-const CALLOUT_TONES: Record<string, { wrapper: string; title: string }> = {
+const CALLOUT_TONES: Record<
+  string,
+  { wrapper: string; title: string; icon: string; path: string }
+> = {
   info: {
-    wrapper: "border-blue-200 bg-blue-50",
-    title: "text-blue-900",
+    wrapper: "border-sky-200 bg-sky-50/70",
+    title: "text-sky-950",
+    icon: "text-sky-600",
+    path: "M8 7.25v3.5M8 5.25h.01M14.25 8A6.25 6.25 0 1 1 1.75 8a6.25 6.25 0 0 1 12.5 0Z",
   },
   tip: {
-    wrapper: "border-green-200 bg-green-50",
-    title: "text-green-900",
+    wrapper: "border-amber-200 bg-amber-50/70",
+    title: "text-amber-950",
+    icon: "text-amber-600",
+    path: "M6 12.25h4M6.5 14.25h3M8 1.75a4.25 4.25 0 0 0-2.5 7.69c.36.26.5.6.5.93v.38h4v-.38c0-.33.14-.67.5-.93A4.25 4.25 0 0 0 8 1.75Z",
   },
   warning: {
-    wrapper: "border-red-200 bg-red-50",
-    title: "text-red-900",
+    wrapper: "border-red-200 bg-red-50/70",
+    title: "text-red-950",
+    icon: "text-red-600",
+    path: "M8 6v3M8 11.25h.01M6.9 2.4 1.6 11.6a1.25 1.25 0 0 0 1.1 1.9h10.6a1.25 1.25 0 0 0 1.1-1.9L9.1 2.4a1.25 1.25 0 0 0-2.2 0Z",
   },
   success: {
-    wrapper: "border-emerald-200 bg-emerald-50",
-    title: "text-emerald-900",
+    wrapper: "border-emerald-200 bg-emerald-50/70",
+    title: "text-emerald-950",
+    icon: "text-emerald-600",
+    path: "m5.5 8.25 1.75 1.75 3.25-3.75M14.25 8A6.25 6.25 0 1 1 1.75 8a6.25 6.25 0 0 1 12.5 0Z",
   },
+};
+
+const LANGUAGE_LABELS: Record<string, string> = {
+  bash: "Terminal",
+  json: "JSON",
+  javascript: "JavaScript",
+  typescript: "TypeScript",
+  tsx: "TSX",
+  html: "HTML",
+  css: "CSS",
+  python: "Python",
+  sql: "SQL",
+  diff: "Diff",
+  markdown: "Markdown",
+  yaml: "YAML",
 };
 
 function isInternal(href: string) {
@@ -87,20 +115,41 @@ const components: PortableTextComponents = {
       <p className="mb-4 last:mb-0">{children}</p>
     ),
     blockquote: ({ children }) => (
-      <blockquote className="my-4 border-l-2 border-neutral-300 pl-4 italic text-neutral-600">
+      <blockquote className="my-6 border-l-2 border-brand/40 pl-4 text-neutral-700">
         {children}
       </blockquote>
     ),
-    h2: ({ children }) => (
-      <h2 className="mb-3 mt-8 font-display text-2xl font-medium text-neutral-900 first:mt-0">
-        {children}
-      </h2>
-    ),
-    h3: ({ children }) => (
-      <h3 className="mb-2 mt-6 font-display text-xl font-medium text-neutral-900 first:mt-0">
-        {children}
-      </h3>
-    ),
+    h2: ({ children, value }) => {
+      const id = headingId(blockText(value));
+      return (
+        <h2
+          id={id || undefined}
+          className="group mb-3 mt-12 scroll-mt-24 text-balance font-display text-2xl font-medium tracking-tight text-neutral-900 first:mt-0 md:text-[1.75rem]"
+        >
+          {children}
+          {id && (
+            <a
+              href={`#${id}`}
+              aria-label="Link to this section"
+              className="ml-2 text-neutral-300 opacity-0 transition-opacity hover:text-brand group-hover:opacity-100"
+            >
+              #
+            </a>
+          )}
+        </h2>
+      );
+    },
+    h3: ({ children, value }) => {
+      const id = headingId(blockText(value));
+      return (
+        <h3
+          id={id || undefined}
+          className="mb-2 mt-8 scroll-mt-24 font-display text-xl font-medium tracking-tight text-neutral-900 first:mt-0"
+        >
+          {children}
+        </h3>
+      );
+    },
     h4: ({ children }) => (
       <h4 className="mb-2 mt-5 text-lg font-medium text-neutral-900 first:mt-0">
         {children}
@@ -109,10 +158,10 @@ const components: PortableTextComponents = {
   },
   list: {
     bullet: ({ children }) => (
-      <ul className="my-4 list-disc space-y-1 pl-6 marker:text-neutral-400">{children}</ul>
+      <ul className="my-4 list-disc space-y-1.5 pl-6 marker:text-neutral-400">{children}</ul>
     ),
     number: ({ children }) => (
-      <ol className="my-4 list-decimal space-y-1 pl-6">{children}</ol>
+      <ol className="my-4 list-decimal space-y-1.5 pl-6 marker:font-mono marker:text-sm marker:text-neutral-500">{children}</ol>
     ),
   },
   listItem: {
@@ -121,7 +170,7 @@ const components: PortableTextComponents = {
   },
   marks: {
     strong: ({ children }) => (
-      <strong className="font-semibold">{children}</strong>
+      <strong className="font-semibold text-neutral-900">{children}</strong>
     ),
     em: ({ children }) => <em className="italic">{children}</em>,
     underline: ({ children }) => (
@@ -136,7 +185,7 @@ const components: PortableTextComponents = {
       </mark>
     ),
     code: ({ children }) => (
-      <code className="rounded-md border border-neutral-200 bg-neutral-50 px-1 py-0.5 font-mono text-[0.9em]">
+      <code className="rounded-md border border-neutral-200 bg-neutral-50 px-1 py-0.5 font-mono text-[0.85em] text-neutral-900">
         {children}
       </code>
     ),
@@ -160,13 +209,18 @@ const components: PortableTextComponents = {
     image: ({ value }) => {
       if (!value?.asset) return null;
       const url = urlFor(value).width(1600).fit("max").auto("format").url();
+      const dimensions = value.asset?.metadata?.dimensions as
+        | { width?: number; height?: number }
+        | undefined;
+      const width = dimensions?.width ?? 1600;
+      const height = dimensions?.height ?? 900;
       return (
-        <figure className="my-6">
+        <figure className="my-8">
           <Image
             src={url}
             alt={typeof value.alt === "string" ? value.alt : ""}
             width={1600}
-            height={900}
+            height={Math.round((1600 * height) / width)}
             className="h-auto w-full rounded-xl border border-neutral-200"
             sizes="(max-width: 768px) 100vw, 768px"
           />
@@ -243,13 +297,28 @@ const components: PortableTextComponents = {
     callout: ({ value }) => {
       const tone = CALLOUT_TONES[value?.tone ?? "info"] ?? CALLOUT_TONES.info;
       return (
-        <aside className={cx("my-6 rounded-xl border px-4 py-3", tone.wrapper)}>
-          {typeof value?.title === "string" && value.title ? (
-            <p className={cx("mb-1 font-semibold", tone.title)}>
-              {value.title}
-            </p>
-          ) : null}
-          <div className="text-sm text-neutral-700 md:text-base">
+        <aside
+          className={cx(
+            "my-6 flex gap-3 rounded-xl border px-4 py-3.5",
+            tone.wrapper,
+          )}
+        >
+          <svg
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className={cx("mt-1 size-4 shrink-0", tone.icon)}
+            aria-hidden
+          >
+            <path d={tone.path} />
+          </svg>
+          <div className="min-w-0 text-[0.95rem] leading-7 text-neutral-700">
+            {typeof value?.title === "string" && value.title ? (
+              <p className={cx("font-semibold", tone.title)}>{value.title}</p>
+            ) : null}
             <PortableTextContent
               value={value?.body as RichTextValue | undefined}
             />
@@ -314,24 +383,42 @@ const components: PortableTextComponents = {
 
     codeBlock: ({ value }) => {
       if (typeof value?.code !== "string" || !value.code) return null;
+      const language = typeof value.language === "string" ? value.language : "text";
       const label =
         (typeof value.filename === "string" && value.filename) ||
-        (typeof value.language === "string" && value.language !== "text"
-          ? value.language
-          : "");
+        LANGUAGE_LABELS[language] ||
+        "Code";
+      const isTerminal = language === "bash" && !value.filename;
 
       return (
-        <figure className="my-6 overflow-hidden rounded-xl border border-neutral-200">
-          {label && (
-            <figcaption className="border-b border-neutral-200 bg-neutral-50 px-3 py-1.5 font-mono text-xs text-neutral-600">
-              {label}
-            </figcaption>
+        <figure className="my-6 overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)]">
+          <figcaption className="flex h-10 items-center justify-between gap-3 border-b border-neutral-200 bg-neutral-50 pl-3.5 pr-1.5">
+            <span className="flex min-w-0 items-center gap-2 font-mono text-xs text-neutral-600">
+              {isTerminal ? (
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-3.5 shrink-0 text-neutral-400" aria-hidden>
+                  <path d="m3 4.5 3.5 3.5L3 11.5M8.5 11.5H13" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-3.5 shrink-0 text-neutral-400" aria-hidden>
+                  <path d="M9 1.75H4.25a1 1 0 0 0-1 1v10.5a1 1 0 0 0 1 1h7.5a1 1 0 0 0 1-1V5.5L9 1.75Z M9 1.75V5.5h3.75" />
+                </svg>
+              )}
+              <span className="truncate">{label}</span>
+            </span>
+            <CopyButton text={value.code} />
+          </figcaption>
+          {typeof value.html === "string" ? (
+            <div
+              className="overflow-x-auto font-mono text-[0.8125rem] leading-6 md:text-sm md:leading-6 [&_code]:font-mono [&_pre]:!bg-transparent [&_pre]:px-4 [&_pre]:py-3.5"
+              dangerouslySetInnerHTML={{ __html: value.html }}
+            />
+          ) : (
+            <pre className="overflow-x-auto px-4 py-3.5">
+              <code className="font-mono text-[0.8125rem] leading-6 text-neutral-900 md:text-sm md:leading-6">
+                {value.code}
+              </code>
+            </pre>
           )}
-          <pre className="overflow-x-auto bg-white p-4">
-            <code className="font-mono text-[0.85em] text-neutral-900">
-              {value.code}
-            </code>
-          </pre>
         </figure>
       );
     },
