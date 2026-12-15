@@ -1,9 +1,11 @@
 import {randomUUID} from "node:crypto";
-import {NextRequest, NextResponse} from "next/server";
+import {after, NextRequest, NextResponse} from "next/server";
 import {getWriteClient} from "@/sanity/lib/writeClient";
 import {CURRENT_SEASON} from "@/sanity/lib/seasons";
 import {sendEmail} from "@/app/lib/mail";
 import {verifyTurnstile} from "@/app/lib/turnstile";
+
+export const maxDuration = 60;
 
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
 const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/jpg", "image/png"];
@@ -30,9 +32,23 @@ async function uploadAsset(
   });
 }
 
+function errorResponse(error: string, status: number) {
+  return NextResponse.json({error}, {status});
+}
+
 export async function POST(request: NextRequest) {
+  let formData: FormData;
   try {
-    const formData = await request.formData();
+    formData = await request.formData();
+  } catch (error) {
+    console.error("Registration: could not read form data", error);
+    return errorResponse(
+      "Your upload did not reach us completely. Please check your internet connection and try again.",
+      400,
+    );
+  }
+
+  try {
 
     const turnstileOk = await verifyTurnstile(
       formData.get("turnstileToken") as string | null,
@@ -130,22 +146,59 @@ export async function POST(request: NextRequest) {
       members.push({fullName, email, phone, documentType, document});
     }
 
-    // Upload every asset before creating the document, so a failed upload
-    // cannot leave a half-populated registration in the dataset.
-    const paymentAsset = await uploadAsset(
+    const paymentUpload = uploadAsset(
       "image",
       paymentScreenshot,
       `payment-${Date.now()}-${paymentScreenshot.name}`,
     );
-
-    const memberAssets = await Promise.all(
-      members.map((member, index) =>
-        uploadAsset(
-          "file",
-          member.document,
-          `member${index + 1}-${Date.now()}-${member.document.name}`,
-        ),
+    const memberUploads = members.map((member, index) =>
+      uploadAsset(
+        "file",
+        member.document,
+        `member${index + 1}-${Date.now()}-${member.document.name}`,
       ),
+    );
+    const [paymentResult, ...memberResults] = await Promise.allSettled([
+      paymentUpload,
+      ...memberUploads,
+    ]);
+
+    if (paymentResult.status === "rejected") {
+      console.error("Registration: payment screenshot upload failed", {
+        teamName,
+        name: paymentScreenshot.name,
+        type: paymentScreenshot.type,
+        size: paymentScreenshot.size,
+        error: paymentResult.reason,
+      });
+      return errorResponse(
+        "We could not read your payment screenshot. Please upload a normal JPG or PNG screenshot and try again.",
+        400,
+      );
+    }
+    const failedMember = memberResults.findIndex(
+      (result) => result.status === "rejected",
+    );
+    if (failedMember !== -1) {
+      const failed = memberResults[failedMember] as PromiseRejectedResult;
+      const document = members[failedMember].document;
+      console.error("Registration: member document upload failed", {
+        teamName,
+        member: failedMember + 1,
+        name: document.name,
+        type: document.type,
+        size: document.size,
+        error: failed.reason,
+      });
+      return errorResponse(
+        `We could not upload the document for member ${failedMember + 1}. Please try again, or upload a different JPG, PNG or PDF.`,
+        502,
+      );
+    }
+    const paymentAsset = paymentResult.value;
+    const memberAssets = memberResults.map(
+      (result) =>
+        (result as PromiseFulfilledResult<Awaited<typeof paymentUpload>>).value,
     );
 
     const registration = await getWriteClient().create({
@@ -195,8 +248,10 @@ export async function POST(request: NextRequest) {
       }),
     );
 
-    Promise.all(emailPromises).catch((err) =>
-      console.error("Error sending registration confirmation emails:", err),
+    after(() =>
+      Promise.all(emailPromises).catch((err) =>
+        console.error("Error sending registration confirmation emails:", err),
+      ),
     );
 
     return NextResponse.json(
@@ -219,9 +274,9 @@ export async function POST(request: NextRequest) {
     );
   } catch (error) {
     console.error("Registration error:", error);
-    return NextResponse.json(
-      {error: "Internal server error"},
-      {status: 500},
+    return errorResponse(
+      "Something went wrong on our side while saving your registration. Please try again in a minute. If it keeps failing, contact the organizers.",
+      500,
     );
   }
 }
