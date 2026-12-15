@@ -17,6 +17,7 @@ import {
 } from "../components/ui/form";
 import { buttonClassName } from "../components/ui/button";
 import { useTurnstile } from "../lib/use-turnstile";
+import { compressImage } from "../lib/compress-image";
 import { OrganizerContacts } from "../components/OrganizerContacts";
 
 interface TeamMember {
@@ -127,23 +128,38 @@ export default function RegisterPage() {
       return;
     }
 
-    // Simulate form submission (replace with actual API call)
+    const MAX_TOTAL_BYTES = 4 * 1024 * 1024;
+    const activeMembers = members.slice(0, memberCount);
+    const [screenshotFile, ...documentFiles] = await Promise.all([
+      compressImage(paymentScreenshot),
+      ...activeMembers.map((member) => compressImage(member.document as File)),
+    ]);
+    const totalBytes = [screenshotFile, ...documentFiles].reduce(
+      (sum, file) => sum + file.size,
+      0,
+    );
+    if (totalBytes > MAX_TOTAL_BYTES) {
+      toast.error(
+        `Your files add up to ${(totalBytes / 1024 / 1024).toFixed(1)} MB, but the limit for all files together is 4 MB. Please upload smaller PDFs or photos.`,
+      );
+      setIsSubmitting(false);
+      return;
+    }
+
     const formData = new FormData();
     formData.append("teamName", teamName);
     formData.append("institution", institution);
     formData.append("address", address);
     formData.append("memberCount", memberCount.toString());
     formData.append("turnstileToken", turnstileToken);
-    formData.append("paymentScreenshot", paymentScreenshot);
+    formData.append("paymentScreenshot", screenshotFile);
 
-    members.slice(0, memberCount).forEach((member, index) => {
+    activeMembers.forEach((member, index) => {
       formData.append(`member${index + 1}_name`, member.name);
       formData.append(`member${index + 1}_email`, member.email);
       formData.append(`member${index + 1}_phone`, member.phone);
       formData.append(`member${index + 1}_documentType`, member.documentType);
-      if (member.document) {
-        formData.append(`member${index + 1}_document`, member.document);
-      }
+      formData.append(`member${index + 1}_document`, documentFiles[index]);
     });
 
     try {
@@ -151,6 +167,12 @@ export default function RegisterPage() {
         method: "POST",
         body: formData,
       });
+
+      if (response.status === 413) {
+        throw new Error(
+          "Your files are too large to upload together. Please upload smaller PDFs or photos.",
+        );
+      }
 
       const data = await response.json();
 
