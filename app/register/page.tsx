@@ -107,6 +107,11 @@ export default function RegisterPage() {
         setIsSubmitting(false);
         return;
       }
+      if (!member.documentType) {
+        toast.error(`Please choose a document type for team member ${i + 1}`);
+        setIsSubmitting(false);
+        return;
+      }
       if (!member.document) {
         toast.error(`Please upload a document for team member ${i + 1}`);
         setIsSubmitting(false);
@@ -163,21 +168,37 @@ export default function RegisterPage() {
     });
 
     try {
-      const response = await fetch("/api/register", {
-        method: "POST",
-        body: formData,
-      });
-
-      if (response.status === 413) {
+      let response: Response;
+      try {
+        response = await fetch("/api/register", {
+          method: "POST",
+          body: formData,
+        });
+      } catch {
         throw new Error(
-          "Your files are too large to upload together. Please upload smaller PDFs or photos.",
+          "Could not reach the server. Please check your internet connection and try again.",
         );
       }
 
-      const data = await response.json();
+      const data = (await response.json().catch(() => null)) as {
+        error?: string;
+      } | null;
 
       if (!response.ok) {
-        throw new Error(data.error || "Registration failed");
+        if (data?.error) throw new Error(data.error);
+        if (response.status === 413) {
+          throw new Error(
+            "Your files are too large to upload together. Please upload smaller PDFs or photos.",
+          );
+        }
+        if (response.status === 504) {
+          throw new Error(
+            "The upload took too long. Please try again on a stronger connection, or with smaller files.",
+          );
+        }
+        throw new Error(
+          `Registration failed (error ${response.status}). Please try again in a minute.`,
+        );
       }
 
       setIsSubmitting(false);
