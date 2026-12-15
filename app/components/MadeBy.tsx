@@ -16,7 +16,7 @@ export function MadeBy() {
             <a
               href="https://manishtamang.com"
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener"
               className="font-medium text-brand underline decoration-brand/30 underline-offset-4 transition-colors hover:decoration-brand"
             >
               golecodes
