@@ -4,6 +4,7 @@ import {getWriteClient} from "@/sanity/lib/writeClient";
 import {CURRENT_SEASON} from "@/sanity/lib/seasons";
 import {sendEmail} from "@/app/lib/mail";
 import {verifyTurnstile} from "@/app/lib/turnstile";
+import {REGISTRATION_OPEN} from "@/app/data/registration";
 
 export const maxDuration = 60;
 
@@ -37,6 +38,14 @@ function errorResponse(error: string, status: number) {
 }
 
 export async function POST(request: NextRequest) {
+  // Also stops submissions from forms that were already open in a browser.
+  if (!REGISTRATION_OPEN) {
+    return errorResponse(
+      "Registration is closed. We are no longer accepting new teams.",
+      403,
+    );
+  }
+
   let formData: FormData;
   try {
     formData = await request.formData();

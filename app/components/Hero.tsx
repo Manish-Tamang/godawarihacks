@@ -94,7 +94,7 @@ export function Hero({
           className={`relative mx-auto mt-10 flex max-w-fit [--offset:5px] [animation-delay:300ms] ${REVEAL}`}
         >
           <Button
-            href={isRegistrationOpen ? "/register" : "/"}
+            href="/register"
             disabled={!isRegistrationOpen}
           >
             {isRegistrationOpen ? "Register Now" : "Registration Closed"}

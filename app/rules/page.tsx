@@ -5,6 +5,7 @@ import { PageHero } from "../components/ui/page-hero";
 import { Button } from "../components/ui/button";
 import { PortableTextContent } from "../components/PortableTextContent";
 import { OrganizerContacts } from "../components/OrganizerContacts";
+import { REGISTRATION_OPEN } from "../data/registration";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { RULES_PAGE_QUERY } from "@/sanity/lib/queries";
 import { DEFAULT_RULES } from "@/sanity/lib/default-rules";
@@ -73,8 +74,12 @@ export default async function RulesPage() {
           <PortableTextContent value={body} />
         </div>
         <aside className="flex w-full flex-col gap-2 rounded-xl bg-neutral-50 p-6 lg:sticky lg:top-20 lg:mt-6 lg:w-[340px] lg:shrink-0">
-          <Button href="/register" className="w-full">
-            Register Now
+          <Button
+            href="/register"
+            disabled={!REGISTRATION_OPEN}
+            className="w-full"
+          >
+            {REGISTRATION_OPEN ? "Register Now" : "Registration Closed"}
           </Button>
           <Button href="/contact" variant="secondary" className="w-full">
             Ask a Question

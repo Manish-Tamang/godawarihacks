@@ -35,7 +35,7 @@ interface ButtonProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   href: string;
   variant?: ButtonVariant;
   size?: keyof typeof SIZES;
-  /** Keeps the link but styles it as unavailable (e.g. registration closed). */
+  /** Renders without a link, greyed out and unclickable (e.g. registration closed). */
   disabled?: boolean;
 }
 
@@ -47,16 +47,18 @@ export function Button({
   className,
   ...props
 }: ButtonProps) {
-  return (
-    <Link
-      href={href}
-      aria-disabled={disabled || undefined}
-      className={cn(
-        buttonClassName({ variant, size }),
-        disabled && "cursor-not-allowed hover:ring-0",
-        className,
-      )}
-      {...props}
-    />
-  );
+  const classes = cn(buttonClassName({ variant, size }), className);
+
+  if (disabled) {
+    return (
+      <a
+        {...props}
+        role="link"
+        aria-disabled
+        className={cn(classes, "cursor-not-allowed opacity-60 hover:ring-0")}
+      />
+    );
+  }
+
+  return <Link href={href} className={classes} {...props} />;
 }

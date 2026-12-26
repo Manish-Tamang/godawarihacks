@@ -30,17 +30,17 @@ export function RegisterSection({
             <span className="font-medium text-neutral-600">
               {isRegistrationOpen
                 ? "Register your team for Godawari Hacks 2.0"
-                : "Registration for Godawari Hacks 2.0 opens soon"}
+                : "Registration for Godawari Hacks 2.0 is now closed"}
             </span>
             <DaysUntil date={startDate} />
           </>
         }
       >
         <Button
-          href={isRegistrationOpen ? "/register" : "/"}
+          href="/register"
           disabled={!isRegistrationOpen}
         >
-          Register Team
+          {isRegistrationOpen ? "Register Team" : "Registration Closed"}
         </Button>
         <Button href="/rules" variant="secondary">
           View Rules

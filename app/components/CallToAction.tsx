@@ -4,7 +4,11 @@ import { GridPattern } from "./ui/patterns";
 import { Notch } from "./ui/notch";
 
 /** Closing dark band: "Ready to Code?" with the register and about links. */
-export function CallToAction() {
+export function CallToAction({
+  isRegistrationOpen,
+}: {
+  isRegistrationOpen: boolean;
+}) {
   return (
     <>
       {/* White spacer so the notch below always cuts out of a white band. */}
@@ -29,12 +33,17 @@ export function CallToAction() {
               Ready to Code?
             </h2>
             <p className="mt-6 max-w-[560px] text-pretty text-lg font-medium text-neutral-400 sm:text-xl">
-              Register now and be part of the most exciting hackathon of the
-              year!
+              {isRegistrationOpen
+                ? "Register now and be part of the most exciting hackathon of the year!"
+                : "Registration for this year is closed. Thank you to every team that signed up!"}
             </p>
             <div className="mt-10 flex items-center justify-center gap-3">
-              <Button href="/register" variant="inverted">
-                Register Now
+              <Button
+                href="/register"
+                variant="inverted"
+                disabled={!isRegistrationOpen}
+              >
+                {isRegistrationOpen ? "Register Now" : "Registration Closed"}
               </Button>
               <Button href="/about" variant="glass">
                 Learn More

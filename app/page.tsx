@@ -17,6 +17,7 @@ import { InstagramFeed } from "./components/InstagramFeed";
 import { CallToAction } from "./components/CallToAction";
 import { MadeBy } from "./components/MadeBy";
 import { GridSection } from "./components/ui/grid-section";
+import { REGISTRATION_OPEN } from "./data/registration";
 import { sanityFetch } from "@/sanity/lib/fetch";
 import { HOME_PAGE_QUERY } from "@/sanity/lib/queries";
 import type { RichTextValue } from "@/sanity/lib/portable-text";
@@ -163,7 +164,8 @@ export default async function Home() {
   const venue = homePage?.venue;
   const teamMembers = homePage?.team;
 
-  const isRegistrationOpen = homePage?.registrationStatus === "open";
+  const isRegistrationOpen =
+    REGISTRATION_OPEN && homePage?.registrationStatus === "open";
 
   const heroBg = homePage?.heroBackground;
   const heroBgSrc = heroBg?.asset
@@ -263,7 +265,7 @@ export default async function Home() {
       </GridSection>
       <InstagramFeed />
       <Faq />
-      <CallToAction />
+      <CallToAction isRegistrationOpen={isRegistrationOpen} />
       <MadeBy />
     </GridPageLayout>
   );
