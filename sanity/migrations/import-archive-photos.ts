@@ -21,10 +21,16 @@ import sharp from 'sharp'
 
 const COMMIT = process.argv.includes('--commit')
 
-const SOURCE_DIR =
-  '/mnt/c/Users/ACER/Downloads/Godawari Hacks 2026-20261017T111127Z-1-001/Godawari Hacks 2026/Photos'
-const MANIFEST = new URL('./data/archive-2026-photos.json', import.meta.url)
-const SEASON = '2026'
+const SOURCE_DIRS: Record<string, string> = {
+  '2026':
+    '/mnt/c/Users/ACER/Downloads/Godawari Hacks 2026-20261017T111127Z-1-001/Godawari Hacks 2026/Photos',
+  '2027': '/mnt/c/Users/ACER/Downloads/Godawari Hacks 2.0',
+}
+const SEASON =
+  process.argv.find((arg) => arg.startsWith('--season='))?.split('=')[1] ?? '2026'
+const SOURCE_DIR = SOURCE_DIRS[SEASON]
+if (!SOURCE_DIR) throw new Error(`Unknown season: ${SEASON}`)
+const MANIFEST = new URL(`./data/archive-${SEASON}-photos.json`, import.meta.url)
 /** Originals run to 4000px; the grid never renders above ~1200. */
 const MAX_EDGE = 2400
 
@@ -58,7 +64,8 @@ async function run() {
 
   const existing = new Set(
     await sanity.fetch<string[]>(
-      `*[_type == "archivePhoto" && defined(originalFilename)].originalFilename`,
+      `*[_type == "archivePhoto" && season == $season && defined(originalFilename)].originalFilename`,
+      {season: SEASON},
     ),
   )
 
