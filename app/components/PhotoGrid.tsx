@@ -5,7 +5,15 @@ import { generateBlurDataURL } from "../lib/utils";
 
 const blurDataURL = generateBlurDataURL();
 
-const photos = [
+export type ShowcasePhoto = {
+  src: string;
+  alt: string;
+  caption: string;
+  className: string;
+  sizes: string;
+};
+
+const DEFAULT_PHOTOS: ShowcasePhoto[] = [
   {
     src: "/1st.jpg",
     alt: "Group photo of Team Godawari",
@@ -48,10 +56,13 @@ const photos = [
     className: "col-span-1 row-span-1",
     sizes: "(max-width: 940px) 33vw, 310px",
   },
-] as const;
+];
 
-/** Showcase band under the hero: last year's photos in a framed bento grid. */
-export function PhotoGrid() {
+export function PhotoGrid({
+  photos = DEFAULT_PHOTOS,
+}: {
+  photos?: ShowcasePhoto[];
+}) {
   return (
     <GridSection className="bg-neutral-100">
       <Notch className="text-white" />

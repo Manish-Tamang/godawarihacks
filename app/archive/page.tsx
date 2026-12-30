@@ -10,7 +10,10 @@ import { sanityFetch } from "@/sanity/lib/fetch";
 import { ARCHIVE_PHOTOS_QUERY } from "@/sanity/lib/queries";
 import type { ImageGallery, WithContext } from "schema-dts";
 
-const SEASON = "2026";
+const EDITIONS = [
+  { season: "2027", title: "Godawari Hacks 2.0", date: "December 2026" },
+  { season: "2026", title: "The first edition", date: "January 2026" },
+];
 const SITE_URL = "https://hack.godawari.edu.np";
 
 export const metadata: Metadata = {
@@ -21,17 +24,26 @@ export const metadata: Metadata = {
 };
 
 export default async function ArchivePage() {
-  const photos = await sanityFetch<ArchivePhoto[]>({
-    query: ARCHIVE_PHOTOS_QUERY,
-    params: { season: SEASON },
-    tags: ["archivePhoto"],
-  });
+  const editions = (
+    await Promise.all(
+      EDITIONS.map(async (edition) => ({
+        ...edition,
+        photos: await sanityFetch<ArchivePhoto[]>({
+          query: ARCHIVE_PHOTOS_QUERY,
+          params: { season: edition.season },
+          tags: ["archivePhoto"],
+        }),
+      })),
+    )
+  ).filter((edition) => edition.photos.length > 0);
+  const photos = editions.flatMap((edition) => edition.photos);
 
   const jsonLd: WithContext<ImageGallery> = {
     "@context": "https://schema.org",
     "@type": "ImageGallery",
-    name: `Godawari Hacks ${SEASON} Photo Archive`,
-    description: `Photo archive from Godawari Hacks ${SEASON} at Sushma Godawari College, Itahari, Nepal.`,
+    name: "Godawari Hacks Photo Archive",
+    description: 
+      "Photo archive from Godawari Hacks at Sushma Godawari College, Itahari, Nepal.",
     url: `${SITE_URL}/archive`,
     image: photos
       .filter((photo) => photo.image?.asset?.url)
@@ -53,29 +65,40 @@ export default async function ArchivePage() {
         title="Archive"
         description={
           <p>
-            Every photo from Godawari Hacks {SEASON} — the teams, the judging,
-            the ceremony and everything in between.
+            Photos from every Godawari Hacks: the teams, the stage, the
+            ceremonies and everything in between.
           </p>
         }
       >
         {photos.length > 0 && (
           <p className="mt-4 font-mono text-xs tabular-nums text-neutral-600">
-            {photos.length} photos · {SEASON}
+            {photos.length} photos · {editions.length} editions
           </p>
         )}
       </PageHero>
 
-      <GridSection innerClassName="bg-neutral-50">
-        {photos.length === 0 ? (
+      {editions.length === 0 && (
+        <GridSection innerClassName="bg-neutral-50">
           <p className="px-5 py-24 text-center text-lg text-neutral-600">
             No photos yet. Check back soon!
           </p>
-        ) : (
-          <div className="p-2 md:p-4">
-            <ArchiveGallery photos={photos} />
+        </GridSection>
+      )}
+      {editions.map((edition) => (
+        <GridSection key={edition.season} id={`season-${edition.season}`}>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-5 py-8">
+            <h2 className="font-display text-2xl font-medium text-neutral-900 sm:text-3xl">
+              {edition.title}
+            </h2>
+            <p className="font-mono text-xs tabular-nums text-neutral-600">
+              {edition.photos.length} photos · {edition.date}
+            </p>
           </div>
-        )}
-      </GridSection>
+          <div className="border-t border-grid-border bg-neutral-50 p-2 md:p-4">
+            <ArchiveGallery photos={edition.photos} />
+          </div>
+        </GridSection>
+      ))}
     </GridPageLayout>
   );
 }

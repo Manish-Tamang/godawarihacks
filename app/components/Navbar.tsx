@@ -5,6 +5,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { CloseButton, Dialog, DialogPanel } from "@headlessui/react";
 import { useEffect, useState } from "react";
+import { EVENT_PHASE } from "../data/event";
 import { cn } from "../lib/utils";
 import { Button } from "./ui/button";
 import { CloseIcon, MenuIcon } from "./icons/ui-icons";
@@ -16,12 +17,14 @@ type NavigationLink = {
 
 const navigationLinks: readonly NavigationLink[] = [
   { name: "Home", link: "/" },
-  { name: "Schedule", link: "#schedule" },
+  EVENT_PHASE === "completed"
+    ? { name: "Photos", link: "/archive" }
+    : { name: "Schedule", link: "#schedule" },
   { name: "Sponsors", link: "#sponsors" },
   { name: "Team", link: "#team" },
   { name: "About", link: "/about" },
   { name: "Blog", link: "/blog" },
-] as const;
+];
 
 // Shown as the call-to-action button rather than in the link row.
 const contactLink: NavigationLink = { name: "Contact", link: "/contact" };

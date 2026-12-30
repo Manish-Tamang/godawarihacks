@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import { EncryptedText } from "./ui/encrypted-text";
 import { PortableTextContent } from "./PortableTextContent";
@@ -11,7 +12,8 @@ interface HeroProps {
   subtitle?: RichTextValue;
   collegeName?: string;
   collegeUrl?: string;
-  isRegistrationOpen: boolean;
+  isRegistrationOpen?: boolean;
+  actions?: ReactNode;
   background: { src: string; width: number; height: number; alt?: string };
 }
 
@@ -26,7 +28,8 @@ export function Hero({
   subtitle,
   collegeName,
   collegeUrl,
-  isRegistrationOpen,
+  isRegistrationOpen = false,
+  actions,
   background,
 }: HeroProps) {
   return (
@@ -91,14 +94,13 @@ export function Hero({
         </div>
 
         <div
-          className={`relative mx-auto mt-10 flex max-w-fit [--offset:5px] [animation-delay:300ms] ${REVEAL}`}
+          className={`relative mx-auto mt-10 flex max-w-fit gap-2 [--offset:5px] [animation-delay:300ms] ${REVEAL}`}
         >
-          <Button
-            href="/register"
-            disabled={!isRegistrationOpen}
-          >
-            {isRegistrationOpen ? "Register Now" : "Registration Closed"}
-          </Button>
+          {actions ?? (
+            <Button href="/register" disabled={!isRegistrationOpen}>
+              {isRegistrationOpen ? "Register Now" : "Registration Closed"}
+            </Button>
+          )}
         </div>
       </div>
     </section>

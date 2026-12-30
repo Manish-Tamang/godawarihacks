@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import { GridSection } from "./ui/grid-section";
 import { SectionHeading } from "./ui/section-heading";
@@ -149,8 +150,10 @@ function galleryRows(photos: GalleryPhoto[]): [RowPhoto[], RowPhoto[]] | null {
 
 export function HackathonDiaries({
   gallery,
+  action,
 }: {
   gallery?: PhotoGallery | null;
+  action?: ReactNode;
 }) {
   const fromGallery = galleryRows(gallery?.photos ?? []);
   const first = fromGallery
@@ -171,7 +174,9 @@ export function HackathonDiaries({
               "A look at the hall, the teams, and the 24 hours they spent building together."}
           </p>
         }
-      />
+      >
+        {action}
+      </SectionHeading>
       <div className="mt-10 overflow-hidden border-t border-grid-border bg-neutral-50 sm:mt-16">
         <div
           className="flex flex-col gap-2 py-8 md:gap-2.5 md:py-12"
