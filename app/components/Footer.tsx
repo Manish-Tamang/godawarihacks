@@ -1,9 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
+import { EVENT_PHASE } from "../data/event";
 import { ArrowUpRightIcon, MailIcon } from "./icons/ui-icons";
 import { FacebookIcon, GithubIcon, InstagramIcon } from "./icons/social-icons";
 
 const CONTACT_EMAIL = "hack@godawari.edu.np";
+
+const isCompleted = EVENT_PHASE === "completed";
 
 type FooterLink = { name: string; href: string; external?: boolean };
 
@@ -12,15 +15,19 @@ const LINK_COLUMNS: { heading: string; links: readonly FooterLink[] }[] = [
     heading: "Event",
     links: [
       { name: "About", href: "/about" },
-      { name: "Schedule", href: "/#schedule" },
-      { name: "Venue", href: "/#venue" },
+      ...(isCompleted
+        ? [{ name: "Photos", href: "/archive" }]
+        : [
+            { name: "Schedule", href: "/#schedule" },
+            { name: "Venue", href: "/#venue" },
+          ]),
       { name: "Sponsors", href: "/#sponsors" },
     ],
   },
   {
     heading: "Participate",
     links: [
-      { name: "Register", href: "/register" },
+      ...(isCompleted ? [] : [{ name: "Register", href: "/register" }]),
       { name: "Rules", href: "/rules" },
       { name: "Contact", href: "/contact" },
     ],
@@ -29,7 +36,7 @@ const LINK_COLUMNS: { heading: string; links: readonly FooterLink[] }[] = [
     heading: "More",
     links: [
       { name: "Blog", href: "/blog" },
-      { name: "Diaries", href: "/archive" },
+      ...(isCompleted ? [] : [{ name: "Diaries", href: "/archive" }]),
       { name: "Team", href: "/#team" },
       {
         name: "Godawari Hacks 25/26",

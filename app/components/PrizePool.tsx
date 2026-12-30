@@ -19,7 +19,7 @@ interface PrizeData {
 
 interface PrizePoolProps {
   title?: string;
-  description?: RichTextValue;
+  description?: RichTextValue | string;
   prizes?: PrizeData[];
 }
 
@@ -63,7 +63,9 @@ export function PrizePool({ title, description, prizes }: PrizePoolProps) {
         className="px-4 sm:px-10"
         title={title || "Prizes & Rewards"}
         description={
-          description ? (
+          typeof description === "string" ? (
+            <p>{description}</p>
+          ) : description ? (
             <PortableTextContent value={description} />
           ) : (
             <p>

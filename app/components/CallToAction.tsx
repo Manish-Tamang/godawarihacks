@@ -1,13 +1,19 @@
+import type { ReactNode } from "react";
 import { Button } from "./ui/button";
 import { GridSection } from "./ui/grid-section";
 import { GridPattern } from "./ui/patterns";
 import { Notch } from "./ui/notch";
 
-/** Closing dark band: "Ready to Code?" with the register and about links. */
 export function CallToAction({
-  isRegistrationOpen,
+  isRegistrationOpen = false,
+  title = "Ready to Code?",
+  description,
+  actions,
 }: {
-  isRegistrationOpen: boolean;
+  isRegistrationOpen?: boolean;
+  title?: string;
+  description?: string;
+  actions?: ReactNode;
 }) {
   return (
     <>
@@ -30,24 +36,29 @@ export function CallToAction({
           <Notch className="text-white" />
           <div className="relative flex flex-col items-center px-4 pb-32 pt-24 text-center">
             <h2 className="max-w-lg text-balance font-display text-4xl font-medium text-neutral-50 sm:text-5xl">
-              Ready to Code?
+              {title}
             </h2>
             <p className="mt-6 max-w-[560px] text-pretty text-lg font-medium text-neutral-400 sm:text-xl">
-              {isRegistrationOpen
-                ? "Register now and be part of the most exciting hackathon of the year!"
-                : "Registration for this year is closed. Thank you to every team that signed up!"}
+              {description ??
+                (isRegistrationOpen
+                  ? "Register now and be part of the most exciting hackathon of the year!"
+                  : "Registration for this year is closed. Thank you to every team that signed up!")}
             </p>
             <div className="mt-10 flex items-center justify-center gap-3">
-              <Button
-                href="/register"
-                variant="inverted"
-                disabled={!isRegistrationOpen}
-              >
-                {isRegistrationOpen ? "Register Now" : "Registration Closed"}
-              </Button>
-              <Button href="/about" variant="glass">
-                Learn More
-              </Button>
+              {actions ?? (
+                <>
+                  <Button
+                    href="/register"
+                    variant="inverted"
+                    disabled={!isRegistrationOpen}
+                  >
+                    {isRegistrationOpen ? "Register Now" : "Registration Closed"}
+                  </Button>
+                  <Button href="/about" variant="glass">
+                    Learn More
+                  </Button>
+                </>
+              )}
             </div>
           </div>
         </div>
